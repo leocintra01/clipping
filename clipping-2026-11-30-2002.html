@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBBA - TMT Daily News</title>
+<!-- Preenchido pelo gerar_clipping com a data e a contagem reais da edicao.
+     Sem isso, colar o link no WhatsApp mostrava so' a URL crua: quem recebe
+     nao sabia de que dia era nem quantas materias tinha antes de abrir. -->
+<meta name="description" content="Clipping TMT de 30/11/2026 — 93 noticias de telecom, midia e tecnologia selecionadas para o Itau BBA.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="IBBA - TMT Daily News · 30/11/2026">
+<meta property="og:description" content="Clipping TMT de 30/11/2026 — 93 noticias de telecom, midia e tecnologia selecionadas para o Itau BBA.">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="IBBA - TMT Daily News · 30/11/2026">
+<meta name="twitter:description" content="Clipping TMT de 30/11/2026 — 93 noticias de telecom, midia e tecnologia selecionadas para o Itau BBA.">
+<meta name="theme-color" content="#fbfaf7">
+<!-- preconnect: o css2 do Google Fonts so' diz de onde baixar a fonte;
+     o arquivo vem de fonts.gstatic.com, outro host. Sem preconnect o
+     celular paga DNS + TLS desse segundo host so' quando o CSS chega. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  /* =======================================================================
+     Identidade visual — a MESMA do site do Vercel (src/app/globals.css).
+     Em 24/11/2026 ele pediu para tirar a "cara ultrapassada" desta pagina
+     sem mexer em palavra nem em mecanica. A barra preta com dourado e a
+     fonte mono em caixa alta eram a cara de painel interno que o site do
+     Vercel ja tinha abandonado em 22/10; agora as duas telas sao da mesma
+     casa: fundo de papel, titulo de noticia em serifa, interface em sans, e
+     o laranja #FF5000 do banco como REGRA GRAFICA (fio, numeral, marcador).
+     So' CSS: nenhum id, classe, texto ou script mudou.
+     ======================================================================= */
+  :root {
+    --laranja: #ff5000;
+    /* #FF5000 em texto pequeno da 3,3:1 no branco; este tom passa 5,3:1. */
+    --laranja-700: #b33800;
+    --laranja-suave: #fff3ec;
+    --tinta: #14130f; --tinta-2: #3a3630; --tinta-3: #5f5a52; --tinta-4: #857f75;
+    --papel: #ffffff; --papel-2: #fbfaf7; --papel-3: #efebe4;
+    --borda: #ddd7cc; --borda-forte: #c7c0b3;
+    --leitura: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --coluna: 880px;
+    /* Nomes antigos: o HTML usa var(--muted) em style= inline e o JS nao
+       conhece os novos. Ficam apontando para a paleta nova. */
+    --bg: var(--papel-2); --surface: var(--papel); --border: var(--borda);
+    --accent: var(--laranja-700); --green: #2e6b2c; --blue: #1a4f8a;
+    --text: var(--tinta); --sub: var(--tinta-2); --muted: var(--tinta-3);
+    --checked-bg: var(--laranja-suave); --checked-border: #f3c4a8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--papel-2); color: var(--tinta); font-family: var(--ui); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+
+  /* ===== Cabecalho: papel com fio laranja, no lugar da barra preta ===== */
+  .header {
+    background: var(--papel); position: sticky; top: 0; z-index: 10;
+    border-top: 3px solid var(--laranja); border-bottom: 1px solid var(--borda);
+    /* centraliza o conteudo na mesma coluna da lista, sem mexer no HTML */
+    padding: 16px max(20px, calc((100% - var(--coluna)) / 2 + 16px)) 0;
+  }
+  .header-top { display: flex; align-items: baseline; gap: 4px 14px; margin-bottom: 4px; flex-wrap: wrap; }
+  .logo { font-family: var(--leitura); font-size: 26px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; color: var(--tinta); }
+  .date { font-family: var(--ui); font-size: 13px; color: var(--tinta-3); }
+  .run-controls { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+  .run-controls-label { font-family: var(--ui); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tinta-3); margin-right: 4px; }
+  .run-btn { font-family: var(--ui); font-size: 12px; font-weight: 500; padding: 7px 12px; background: var(--papel); color: var(--tinta-2); border: 1px solid var(--borda-forte); border-radius: 8px; text-decoration: none; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
+  .run-btn:hover { border-color: var(--tinta-3); color: var(--tinta); }
+  .run-btn.default-do-dia { background: var(--tinta); color: #fff; border-color: var(--tinta); font-weight: 600; }
+  .run-btn.default-do-dia:hover { background: #2a2722; color: #fff; }
+  .run-btn-arrow { opacity: 0.7; margin-right: 3px; }
+  /* Grupo botao + setinha (Ter-Sex com seletor de data) */
+  .run-btn-group { position: relative; display: inline-flex; align-items: stretch; }
+  .run-btn-group .run-btn-main { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right: 0; }
+  .run-btn-caret { font-family: var(--ui); font-size: 11px; padding: 0 9px; background: var(--papel); color: var(--tinta-2); border: 1px solid var(--borda-forte); border-radius: 0 8px 8px 0; cursor: pointer; transition: all 0.15s; }
+  .run-btn-caret:hover { border-color: var(--tinta-3); color: var(--tinta); }
+  .run-btn-group.default-do-dia .run-btn-main { background: var(--tinta); color: #fff; border-color: var(--tinta); font-weight: 600; }
+  .run-btn-group.default-do-dia .run-btn-caret { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+  .run-btn-group.default-do-dia .run-btn-main:hover, .run-btn-group.default-do-dia .run-btn-caret:hover { background: #2a2722; }
+  .date-drop { display: none; position: absolute; top: calc(100% + 6px); right: 0; background: var(--papel); border: 1px solid var(--borda); border-radius: 10px; padding: 12px; z-index: 100; min-width: 210px; box-shadow: 0 8px 24px rgba(20,19,15,0.12); }
+  .date-drop.open { display: block; }
+  .date-drop label { display: block; font-family: var(--ui); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tinta-3); margin-bottom: 6px; }
+  .date-drop input[type=date] { width: 100%; padding: 6px 8px; font-family: var(--ui); font-size: 13px; background: var(--papel); color: var(--tinta); border: 1px solid var(--borda-forte); border-radius: 6px; margin-bottom: 8px; box-sizing: border-box; }
+  .date-drop .run-btn-confirm { width: 100%; padding: 8px; font-family: var(--ui); font-size: 12px; font-weight: 600; background: var(--tinta); color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+  .date-drop .run-btn-confirm:hover { background: #2a2722; }
+  .date-drop .date-warn { font-family: var(--ui); font-size: 11px; color: var(--laranja-700); margin-top: 6px; display: none; }
+  .date-drop .date-warn.show { display: block; }
+  /* Status overlay do botao "Rodar agora" — aparece apos dispatch */
+  .run-status { display: none; align-items: center; gap: 8px; padding: 6px 12px; background: var(--papel-3); border: 0; border-radius: 999px; font-family: var(--ui); font-size: 12px; color: var(--tinta-2); min-width: 0; max-width: 100%; }
+  .run-status.visible { display: inline-flex; }
+  .run-status.ok { color: var(--green); background: #e9f2e8; }
+  .run-status.err { color: #b03030; background: #fbeaea; }
+  .run-status .status-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .run-progress { display: none; height: 2px; background: var(--borda); border-radius: 1px; overflow: hidden; width: 100%; margin-top: 4px; }
+  .run-progress.visible { display: block; }
+  .run-progress .bar { height: 100%; background: var(--laranja); width: 0; transition: width 0.25s linear; }
+  .spinner { width: 11px; height: 11px; border: 2px solid var(--borda); border-top-color: var(--laranja); border-radius: 50%; animation: spin 0.7s linear infinite; flex-shrink: 0; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .run-btn:disabled, .run-btn-confirm:disabled { opacity: 0.5; cursor: not-allowed; }
+  .tabs { display: flex; }
+  .tab { padding: 11px 14px; font-family: var(--ui); font-size: 13px; font-weight: 600; cursor: pointer; border: none; background: transparent; color: var(--tinta-3); border-bottom: 2px solid transparent; transition: all 0.15s; position: relative; top: 1px; user-select: none; }
+  .tab.active, .tab-brazil.active, .tab-global.active, .tab-whats.active { color: var(--tinta); border-bottom-color: var(--laranja); }
+
+  /* ===== Coluna de leitura ===== */
+  .content { max-width: var(--coluna); margin: 0 auto; padding: 4px 16px 56px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .panel-header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 22px 0 0; padding-bottom: 10px; border-bottom: 2px solid var(--tinta); }
+  .panel-title { font-family: var(--leitura); font-size: 22px; font-weight: 700; letter-spacing: -0.01em; color: var(--tinta); }
+  .panel-meta { font-family: var(--ui); font-size: 12px; font-weight: 500; color: var(--tinta-3); background: var(--papel-3); padding: 5px 11px; border-radius: 999px; border: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* Rotulo de secao: a unica caixa alta que sobra, bem espacada, com fio. */
+  .section-label { display: block; font-family: var(--ui); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tinta-3); background: none; border-radius: 0; padding: 0 0 8px; margin: 26px 0 0; border-bottom: 1px solid var(--borda); }
+  .section-label.brazil, .section-label.global { color: var(--laranja-700); border-bottom-color: var(--laranja); background: none; }
+  .section-label.others { color: var(--tinta-3); background: none; }
+
+  /* ===== Lista do Clipping: linha de jornal, nao cartao ===== */
+  .native-cb { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
+  .card-wrapper { display: flex; align-items: stretch; margin: 0; border-bottom: 1px solid var(--borda); }
+  /* min-width:0 porque item flex nao encolhe abaixo do conteudo: sem ele,
+     no celular, uma linha com dominio longo empurrava a pagina para 477px
+     de largura numa tela de 390 (medido na edicao de 24/11 14:02). */
+  .news-card { flex: 1; min-width: 0; display: flex; align-items: stretch; background: transparent; border: 0; border-radius: 0; cursor: pointer; transition: background 0.12s; user-select: none; }
+  .news-card:hover { background: rgba(239,235,228,0.5); }
+  .news-card.checked { background: var(--laranja-suave); }
+  .card-check-box { width: 44px; min-height: 56px; display: flex; align-items: flex-start; justify-content: center; padding-top: 15px; flex-shrink: 0; }
+  .check-visual { width: 20px; height: 20px; border: 1.5px solid var(--borda-forte); border-radius: 5px; background: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.12s; }
+  .news-card:hover .check-visual { border-color: var(--tinta-4); }
+  .news-card.checked .check-visual { background: var(--laranja); border-color: var(--laranja); }
+  .news-card.checked .check-visual::after { content: '\2713'; font-size: 13px; color: white; font-weight: bold; line-height: 1; }
+  .card-body { flex: 1; padding: 13px 10px 13px 0; min-width: 0; }
+  .news-title { font-family: var(--leitura); font-size: 16.5px; font-weight: 600; line-height: 1.35; letter-spacing: -0.005em; }
+  .news-title a { color: var(--tinta); text-decoration: none; }
+  .news-title a:hover { color: var(--laranja-700); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .news-source { font-family: var(--ui); font-size: 12.5px; color: var(--tinta-3); margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-prio-wrap { display: flex; align-items: flex-start; background: transparent; border: 0; border-radius: 0; padding: 12px 4px 0 8px; flex-shrink: 0; transition: background 0.12s; }
+  .card-prio-wrap.checked { background: var(--laranja-suave); }
+  .prio-select { border: 1px solid transparent; border-radius: 6px; background: transparent; font-family: var(--ui); font-size: 12px; font-weight: 500; color: var(--tinta-4); cursor: pointer; outline: none; padding: 4px 2px; width: 42px; text-align: center; }
+  .prio-select:hover { border-color: var(--borda); }
+  .prio-select.has-value { color: var(--laranja-700); font-weight: 700; border-color: var(--checked-border); background: #fff; }
+
+  /* ===== WhatsApp ===== */
+  .whats-meta { display: flex; gap: 8px; margin: 14px 0 16px; flex-wrap: wrap; }
+  .stat-chip { font-family: var(--ui); font-size: 13px; color: var(--tinta-2); background: var(--papel-3); border: 0; padding: 6px 12px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+  .stat-chip b { color: var(--tinta); font-weight: 700; }
+  .whats-news-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+  .whats-section-label { font-family: var(--ui); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; padding: 10px 0 4px; color: var(--tinta-3); margin-top: 8px; }
+  .whats-section-label.brazil, .whats-section-label.global { color: var(--laranja-700); }
+  .whats-item { background: var(--papel); border: 1px solid var(--borda); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 2px rgba(20,19,15,0.04); }
+  .whats-item:focus-within { border-color: var(--borda-forte); }
+  .whats-item-order { font-family: var(--ui); font-size: 12px; font-weight: 600; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+  .whats-item-title { border: none; outline: none; font-family: var(--leitura); font-size: 16px; font-weight: 600; resize: none; width: 100%; line-height: 1.35; color: var(--tinta); background: transparent; }
+  .whats-item-url { font-family: var(--ui); font-size: 12px; color: var(--tinta-3); word-break: break-all; }
+  .btn-copy { width: 100%; padding: 15px; background: var(--tinta); color: #fff; border: none; border-radius: 10px; font-family: var(--ui); font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+  .btn-copy:hover { background: #2a2722; }
+  .btn-copy.copied { background: var(--green); color: #fff; }
+
+  /* ===== Historico (subaba) — mesmo desenho de archive.html ===== */
+  .hist-list { list-style: none; padding: 0; margin: 0; }
+  .hist-list li.date-row { background: none; color: var(--tinta); padding: 0 0 6px; margin-top: 24px; margin-bottom: 0; border-radius: 0; border-bottom: 2px solid var(--tinta); font-family: var(--ui); font-size: 14px; display: flex; align-items: baseline; gap: 10px; }
+  .hist-list li.date-row:first-child { margin-top: 12px; }
+  .hist-list li.date-row .date { font-weight: 700; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+  .hist-list li.date-row .label { color: var(--tinta-3); opacity: 1; font-family: var(--leitura); font-size: 15px; font-weight: 600; }
+  .hist-list li.date-row .count { margin-left: auto; opacity: 1; font-size: 12px; font-weight: 500; color: var(--tinta-3); }
+  .hist-list li.version-row { background: transparent; border: 0; border-bottom: 1px solid var(--borda); border-radius: 0; margin-bottom: 0; }
+  .hist-list li.version-row a { display: flex; align-items: center; padding: 12px 4px; color: var(--tinta); text-decoration: none; transition: background 0.1s, color 0.1s; font-family: var(--ui); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .hist-list li.version-row a:hover { background: var(--papel-3); color: var(--laranja-700); }
+  .hist-list li.version-row .arrow { margin-left: auto; color: var(--tinta-4); }
+  .hist-list li.version-row.current { background: var(--laranja-suave); border-color: var(--borda); }
+  .hist-list li.version-row.current a { color: var(--laranja-700); font-weight: 700; cursor: default; }
+  .hist-list li.version-row.current .arrow::before { content: '● atual '; font-size: 11px; opacity: 0.85; }
+  .hist-list li.hist-empty, .hist-list li.hist-error { background: var(--papel); padding: 28px; margin-top: 12px; text-align: center; color: var(--tinta-3); border: 1px dashed var(--borda-forte); border-radius: 10px; font-family: var(--ui); font-size: 13px; }
+  .hist-list li.hist-error { color: #b03030; border-color: #d4a0a0; }
+  .empty-state { text-align: center; padding: 40px 20px; color: var(--tinta-3); font-size: 14px; line-height: 1.6; }
+
+  /* ===== Abas principais (Last News / Clipping) ===== */
+  .main-tabs { display: flex; gap: 24px; padding: 6px 0 0; }
+  .main-tab {
+    padding: 10px 0 11px; font-family: var(--ui); font-size: 15px; font-weight: 600;
+    cursor: pointer; border: none; background: transparent;
+    color: var(--tinta-3); border-bottom: 3px solid transparent;
+    position: relative; top: 1px; user-select: none; transition: color 0.15s, border-color 0.15s;
+  }
+  .main-tab:hover { color: var(--tinta); }
+  .main-tab.active { color: var(--tinta); border-bottom-color: var(--laranja); }
+  .main-panel { display: none; }
+  .main-panel.active { display: block; }
+
+  /* ===== Linha de atualizacao ===== */
+  .ln-bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 0 10px; flex-wrap: wrap; gap: 12px; }
+  .ln-info { font-family: var(--ui); font-size: 13px; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+  .ln-info b { color: var(--tinta); font-weight: 600; }
+  .ln-actions { display: flex; gap: 10px; align-items: center; }
+  .btn-run-now {
+    font-family: var(--ui); font-size: 13px; font-weight: 600;
+    padding: 8px 16px; background: var(--tinta); color: #fff; border: 1px solid var(--tinta);
+    border-radius: 8px; cursor: pointer; transition: all 0.15s; white-space: nowrap;
+  }
+  .btn-run-now:hover { background: #2a2722; }
+  .btn-run-now:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* ===== Subabas (Brazil / Global / Empresas / WhatsApp / Historico) =====
+     As tres ultimas trazem style="color:var(--muted)" no HTML; o !important
+     no estado ativo e' o que deixa a aba escolhida visivel sem tocar nele. */
+  .subtabs { display: flex; gap: 4px; padding: 0; border-bottom: 1px solid var(--borda); margin-bottom: 4px; }
+  .subtab {
+    padding: 10px 12px; font-family: var(--ui);
+    font-size: 13px; font-weight: 600; letter-spacing: 0;
+    cursor: pointer; border: none; background: transparent;
+    color: var(--tinta-3); border-bottom: 2px solid transparent;
+    position: relative; top: 1px; user-select: none; transition: color 0.15s, border-color 0.15s;
+  }
+  .subtab:first-child { padding-left: 2px; }
+  .subtab:hover { color: var(--tinta) !important; }
+  .subtab.active, .subtab.brazil.active, .subtab.global.active { color: var(--tinta) !important; border-bottom-color: var(--laranja); }
+  .subpanel { display: none; padding: 0 0 24px; }
+  .subpanel.active { display: block; }
+
+  /* ===== Last News: lista de leitura ===== */
+  .ln-item { padding: 14px 2px; background: transparent; border: 0; border-bottom: 1px solid var(--borda); border-radius: 0; margin-bottom: 0; }
+  .ln-item .ln-title { font-family: var(--leitura); font-size: 17px; font-weight: 600; line-height: 1.35; letter-spacing: -0.005em; }
+  .ln-item .ln-title a { color: var(--tinta); text-decoration: none; }
+  .ln-item .ln-title a:hover { color: var(--laranja-700); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .ln-item .ln-source { font-family: var(--ui); font-size: 12.5px; color: var(--tinta-3); margin-top: 5px; font-variant-numeric: tabular-nums; }
+
+  /* ===== Top 3 do dia: numeral laranja, manchete em serifa ===== */
+  .top3 { background: transparent; border: 0; border-bottom: 1px solid var(--borda); border-radius: 0; padding: 8px 0 20px; margin-bottom: 6px; }
+  .top3[hidden] { display: none; }
+  .top3-title { font-family: var(--ui); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tinta-3); font-weight: 600; margin: 6px 0 14px; }
+  .top3-list { list-style: none; counter-reset: t; display: flex; flex-direction: column; gap: 14px; }
+  .top3-item { counter-increment: t; display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; }
+  .top3-item::before { content: counter(t); font-family: var(--leitura); font-size: 22px; font-weight: 700; color: var(--laranja); line-height: 1.1; }
+  .top3-item a { color: var(--tinta); text-decoration: none; font-family: var(--leitura); font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+  .top3-item a:hover { color: var(--laranja-700); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .top3-meta { font-family: var(--ui); font-size: 12.5px; color: var(--tinta-3); margin-top: 4px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+
+  /* ===== Visao por empresa de cobertura ===== */
+  .emp-bloco { margin: 22px 0 4px; }
+  .emp-nome { font-family: var(--leitura); font-size: 18px; font-weight: 700; color: var(--tinta); display: flex; align-items: center; gap: 10px; padding-bottom: 6px; border-bottom: 2px solid var(--tinta); margin-bottom: 0; }
+  .emp-qtd { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--tinta-3); background: var(--papel-3); border-radius: 999px; padding: 3px 8px; font-variant-numeric: tabular-nums; }
+  .emp-itens { list-style: none; display: flex; flex-direction: column; gap: 0; }
+  .emp-itens li { padding: 11px 2px; border-bottom: 1px solid var(--borda); }
+  .emp-itens li:last-child { border-bottom: 0; }
+  .emp-itens a { color: var(--tinta); text-decoration: none; font-family: var(--leitura); font-size: 16px; font-weight: 600; line-height: 1.35; }
+  .emp-itens a:hover { color: var(--laranja-700); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .emp-meta { font-family: var(--ui); font-size: 12.5px; color: var(--tinta-3); margin-top: 4px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .emp-meta .tag-pill { margin-left: 0; }
+
+  /* ===== Pilula da tag editorial ===== */
+  .tag-pill { font-family: var(--ui); font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 7px; border-radius: 999px; margin-left: 8px; background: var(--papel-3); color: var(--tinta-2); white-space: nowrap; vertical-align: 1px; }
+  /* Outros veiculos que deram o mesmo fato (o dedup manteve o melhor) */
+  .tambem-em { font-family: var(--ui); font-size: 12px; color: var(--tinta-3); margin-left: 8px; opacity: 1; }
+  /* Item que ja saiu no clipping anterior: entra, mas sinalizado para pular */
+  .tag-pill.tag-repetido { background: transparent; color: var(--tinta-3); border: 1px dashed var(--borda-forte); }
+  .tag-pill.tag-must-read { background: var(--laranja-suave); color: var(--laranja-700); }
+  .tag-pill.tag-company-specific { background: var(--papel-3); color: var(--tinta-2); }
+  .tag-pill.tag-sector-regulatory { background: transparent; color: var(--tinta-2); border: 1px solid var(--borda-forte); }
+  .top3-meta .tag-pill { margin-left: 0; }
+
+  /* Data que o pipeline nao conseguiu confirmar: dito, nao omitido */
+  .sem-data { font-style: italic; opacity: 0.85; }
+
+  /* Foco de teclado. .prio-select e .whats-item-title zeram o outline para
+     ficarem discretos na lista; sem nada no lugar, quem navega por Tab fica
+     sem saber onde esta. :focus-visible so' acende no foco por teclado, entao
+     o visual do mouse continua igual. */
+  .prio-select:focus-visible, .whats-item-title:focus-visible,
+  .subtab:focus-visible, .main-tab:focus-visible,
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--laranja-700); outline-offset: 2px; border-radius: 3px;
+  }
+
+  /* ===== Alvo de toque ===== */
+  /* O seletor de prioridade tinha 32x20px. O clipping e' operado do iPhone
+     (a migracao pro Pages Functions aconteceu por causa disso), e 20px de
+     altura torna atribuir prioridade de 1 a 10 um exercicio de pontaria.
+     44px e' o minimo recomendado para toque. */
+  @media (pointer: coarse), (max-width: 640px) {
+    .prio-select { width: 44px; min-height: 44px; font-size: 13px; text-align: center; }
+    .card-prio-wrap { padding: 6px 2px 0 6px; }
+    .subtab, .main-tab { min-height: 44px; }
+    .btn-run-now { min-height: 40px; }
+
+    /* ---- 1. ABAS INALCANCAVEIS (o pior problema no celular) ----
+       .subtabs e' flex nowrap com overflow-x:visible. As 5 abas do Clipping
+       somam mais que a largura de qualquer celular, entao "WhatsApp" ficava
+       cortada e "Historico" simplesmente fora da tela, sem jeito de chegar
+       nela. Vira faixa rolavel na horizontal. */
+    .subtabs {
+      overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; padding: 0;
+      scroll-snap-type: x proximity;
+    }
+    .subtabs::-webkit-scrollbar { display: none; }
+    .subtab { flex: 0 0 auto; scroll-snap-align: start; padding: 10px 12px; }
+
+    /* ---- 2. TEXTO LEGIVEL ----
+       No celular: titulo 16px em serifa, metadado 13px, pilula 11px. */
+    .ln-item .ln-title, .emp-itens a, .news-title, .news-title a { font-size: 16px; }
+    .top3-item a { font-size: 17px; }
+    .ln-item .ln-source, .top3-meta, .emp-meta, .news-source, .whats-item-url,
+    .whats-item-order { font-size: 13px; }
+    .emp-qtd { font-size: 12px; }
+    .tag-pill { font-size: 11px; letter-spacing: 0.04em; }
+    .tambem-em { font-size: 12px; }
+    .section-label, .top3-title, .whats-section-label { font-size: 11px; letter-spacing: 0.12em; }
+    /* A fonte do veiculo cabia em 1 linha no desktop; no celular ela
+       precisa poder quebrar, senao vira reticencias logo no dominio. */
+    .news-source { white-space: normal; }
+    /* Dominio e lista de "+ veiculos" sem espaco nao quebravam. */
+    .news-source, .tambem-em, .ln-source, .emp-meta, .top3-meta,
+    .news-title a, .ln-title a { overflow-wrap: anywhere; }
+
+    /* ---- 3. ALVO DE TOQUE NO LINK DA NOTICIA ----
+       Os links de materia ficavam com a altura do proprio texto. O padding
+       negativo aumenta a area de toque sem mexer no espacamento da lista. */
+    .ln-item .ln-title a, .top3-item a, .emp-itens a, .news-title a {
+      display: block; padding: 7px 0; margin: -7px 0;
+    }
+
+    /* ---- 4. CABECALHO MENOR ----
+       Grudado no topo, ele nao pode comer a tela antes da primeira noticia. */
+    .header { padding: 10px 14px 0; }
+    .logo { font-size: 20px; }
+    .date { font-size: 12px; }
+    .main-tabs { gap: 20px; padding-top: 2px; }
+    .main-tab { padding: 10px 0; }
+
+    /* ---- 5. LARGURA UTIL ---- */
+    .content { padding: 0 14px 40px; }
+    .subpanel { padding: 0 0 20px; }
+    .ln-item { padding: 13px 0; }
+    .card-check-box { width: 38px; padding-top: 14px; }
+
+    /* ---- 6. CONTRASTE ----
+       Toda cor de texto pequeno desta paleta passa 4,5:1 (WCAG AA) no papel:
+       metadado e aba inativa em #5f5a52 dao 6,5:1. O que antes exigia um
+       ajuste so' para o celular agora vale para as duas telas. */
+
+    /* ---- 8. AREA SEGURA (iPhone com notch) ----
+       Em paisagem, o recorte da tela e os cantos arredondados comem a borda
+       esquerda/direita. env() vale 0 em aparelho sem notch, entao nao muda
+       nada nos outros. */
+    .header { padding-left: max(14px, env(safe-area-inset-left));
+              padding-right: max(14px, env(safe-area-inset-right)); }
+    .content { padding-left: max(14px, env(safe-area-inset-left));
+               padding-right: max(14px, env(safe-area-inset-right));
+               padding-bottom: max(40px, env(safe-area-inset-bottom)); }
+
+    /* ---- 7. AFFORDANCE DA FAIXA DE ABAS ----
+       A faixa rola, mas nada dizia isso. Um degrade na borda direita sugere
+       continuacao. */
+    .subtabs {
+      -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
+      mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
+    }
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-top">
+    <h1 class="logo">IBBA - TMT Daily News</h1>
+    <span class="date" id="data-hoje"></span>
+  </div>
+  <div class="main-tabs">
+    <button class="main-tab active" id="mtab-lastnews" onclick="switchMain('lastnews')">Last News</button>
+    <button class="main-tab" id="mtab-clipping" onclick="switchMain('clipping')">Clipping</button>
+  </div>
+</div>
+<div class="content">
+
+  <!-- ========= LAST NEWS (rolling 24h, lista simples por score) ========= -->
+  <section id="last-news-section" class="main-panel active">
+    <div class="ln-bar">
+      <div class="ln-info">Last update: <b id="ln-last-update">&mdash;</b> &middot; Last 24h</div>
+      <div class="ln-actions">
+        <div class="run-status"></div>
+      </div>
+    </div>
+    <div class="run-progress"><div class="bar"></div></div>
+    <div class="subtabs">
+      <button class="subtab brazil active" id="ln-stab-br" onclick="switchLN('brazil')">Brazil</button>
+      <button class="subtab global" id="ln-stab-gl" onclick="switchLN('global')">Global</button>
+    </div>
+    <div id="ln-panel-brazil" class="subpanel active">
+      <div id="ln-list-brazil"></div>
+    </div>
+    <div id="ln-panel-global" class="subpanel">
+      <div id="ln-list-global"></div>
+    </div>
+  </section>
+
+  <!-- ========= CLIPPING (janela editorial, comportamento atual) ========= -->
+  <section id="clipping-section" class="main-panel">
+    <div class="ln-bar">
+      <div class="ln-info">Last update: <b id="cl-last-update">&mdash;</b></div>
+      <div class="ln-actions">
+        <div class="run-status"></div>
+      </div>
+    </div>
+    <div class="run-progress"><div class="bar"></div></div>
+    <section class="top3" id="top3-bloco" hidden>
+      <h2 class="top3-title">Top 3 do dia</h2>
+      <ol class="top3-list" id="top3-list"></ol>
+    </section>
+    <div class="subtabs" style="margin-bottom:0;">
+      <button class="subtab brazil active" id="cl-stab-br" onclick="switchClipping('brazil')">Brazil</button>
+      <button class="subtab global" id="cl-stab-gl" onclick="switchClipping('global')">Global</button>
+      <button class="subtab" id="cl-stab-em" onclick="switchClipping('empresas')" style="color:var(--muted);">Empresas</button>
+      <button class="subtab" id="cl-stab-wa" onclick="switchClipping('whats')" style="color:var(--muted);">WhatsApp</button>
+      <button class="subtab" id="cl-stab-hi" onclick="switchClipping('historico')" style="color:var(--muted);">Histórico</button>
+    </div>
+    <div id="panel-brazil" class="tab-panel active">
+      <div class="panel-header">
+        <h2 class="panel-title">Brazil</h2>
+        <div class="panel-meta" id="brazil-count">0 selecionadas</div>
+      </div>
+      <h3 class="section-label brazil">Official Brazil</h3>
+      <div id="list-brazil-official"></div>
+      <h3 class="section-label others">Other News &mdash; Brazil</h3>
+      <div id="list-brazil-others"></div>
+    </div>
+    <div id="panel-global" class="tab-panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Global</h2>
+        <div class="panel-meta" id="global-count">0 selecionadas</div>
+      </div>
+      <h3 class="section-label global">Official Global</h3>
+      <div id="list-global-official"></div>
+      <h3 class="section-label others">Other News &mdash; Global</h3>
+      <div id="list-global-others"></div>
+    </div>
+    <div id="panel-empresas" class="tab-panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Empresas</h2>
+        <div class="panel-meta" id="emp-count">&mdash;</div>
+      </div>
+      <div id="emp-lista"></div>
+    </div>
+    <div id="panel-whats" class="tab-panel">
+      <div class="panel-header">
+        <h2 class="panel-title">WhatsApp</h2>
+        <div class="panel-meta" id="whats-count">0 noticias</div>
+      </div>
+      <div class="whats-meta">
+        <div class="stat-chip">Brazil: <b id="stat-brazil">0</b></div>
+        <div class="stat-chip">Global: <b id="stat-global">0</b></div>
+        <div class="stat-chip">Total: <b id="stat-total">0</b></div>
+      </div>
+      <div id="whats-news-list" class="whats-news-list"></div>
+      <button class="btn-copy" id="btn-copy" onclick="copyClipping()">Copiar para area de transferencia</button>
+    </div>
+    <div id="panel-historico" class="tab-panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Histórico</h2>
+        <div class="panel-meta" id="hist-count">&mdash;</div>
+      </div>
+      <ul id="hist-list" class="hist-list">
+        <li class="hist-empty">Carregando edições…</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+<script>
+// Top 3 do dia (tag editorial + score). Vinha sendo calculado no
+// resumo-*.json e descartado; agora chega na tela.
+var RAW_TOP3 = [
+  ["Anatel coloca em votação compra da Amazônia 5G pela Unifique","https://telesintese.com.br/anatel-coloca-em-votacao-compra-da-amazonia-5g-pela-unifique/","must-read","BR Off"],
+      ["Maioria dos acionistas da Desktop concorda em aderir à OPA unificada da Claro","https://valor.globo.com/empresas/noticia/2026/11/30/maioria-dos-acionistas-da-desktop-concorda-em-aderir-a-opa-unificada-da-claro.ghtml","must-read","BR Off"],
+      ["Vivo inicia oferta de chamadas de voz diretamente pela rede 5G","https://teletime.com.br/30/11/2026/vivo-inicia-oferta-de-chamadas-de-voz-diretamente-pela-rede-5g/","must-read","BR Off"]
+];
+// Itens agrupados pelas empresas de cobertura, ordenados por volume.
+var RAW_EMPRESAS = [
+  ["TIM",[["Promotora assediada por gerente da TIM receberá indenização de R$ 50 mil","https://www.correio24horas.com.br/brasil/promotora-assediada-por-gerente-da-tim-recebera-indenizacao-de-r-50-mil-1126","company-specific"],["TIM (TIMS3) aprova incorporação da I-Systems, sem emissão de ações","https://visnoinvest.com.br/news/16810/tim-tims3-aprova-incorporacao-da-i-systems-sem-emissao-de-acoes","company-specific"],["TIM (TIMS3) fecha contrato com BYD para conectar 200 mil carros no Brasil","https://investidor10.com.br/noticias/tim-tims3-fecha-contrato-com-byd-para-conectar-200-mil-carros-no-brasil-124160/","company-specific"]]],
+      ["Claro",[["Maioria dos acionistas da Desktop concorda em aderir à OPA unificada da Claro","https://valor.globo.com/empresas/noticia/2026/11/30/maioria-dos-acionistas-da-desktop-concorda-em-aderir-a-opa-unificada-da-claro.ghtml","must-read"],["Claro obtém compromisso de adesão de 70,2% das ações em circulação da Desktop à oferta de aquisição","https://timesbrasil.com.br/empresas-e-negocios/claro-obtem-compromisso-de-adesao-de-702-das-acoes-em-circulacao-da-desktop-a-oferta-de-aquisicao/","must-read"]]],
+      ["Desktop",[["Maioria dos acionistas da Desktop concorda em aderir à OPA unificada da Claro","https://valor.globo.com/empresas/noticia/2026/11/30/maioria-dos-acionistas-da-desktop-concorda-em-aderir-a-opa-unificada-da-claro.ghtml","must-read"],["Claro obtém compromisso de adesão de 70,2% das ações em circulação da Desktop à oferta de aquisição","https://timesbrasil.com.br/empresas-e-negocios/claro-obtem-compromisso-de-adesao-de-702-das-acoes-em-circulacao-da-desktop-a-oferta-de-aquisicao/","must-read"]]],
+      ["Starlink",[["Irã usou Starlink de Musk para apoiar ataques contra os EUA, diz jornal","https://valor.globo.com/mundo/noticia/2026/11/28/ir-usou-starlink-de-musk-para-apoiar-ataques-contra-os-eua-diz-jornal.ghtml","must-read"],["How Starlink Limits Force Ukraine to Fight With the Brakes On","https://www.wsj.com/world/how-starlink-limits-force-ukraine-to-fight-with-the-brakes-on-3fd1d605","company-specific"]]],
+      ["Vivo",[["Vivo inicia oferta de chamadas de voz diretamente pela rede 5G","https://teletime.com.br/30/11/2026/vivo-inicia-oferta-de-chamadas-de-voz-diretamente-pela-rede-5g/","must-read"]]],
+      ["Unifique",[["Anatel coloca em votação compra da Amazônia 5G pela Unifique","https://telesintese.com.br/anatel-coloca-em-votacao-compra-da-amazonia-5g-pela-unifique/","must-read"]]],
+      ["TOTVS",[["TOTVS fecha parceria com Saint Paul para levar casos reais de negócios e gestão ao MBA de IA","https://portal.saladanoticia.com.br/noticia/83392/totvs-fecha-parceria-com-saint-paul-para-levar-casos-reais-de-negocios-e-gestao-ao-mba-de-ia","company-specific"]]],
+      ["Globant",[["GLOB280121C00060000 Interactive Stock Chart | GLOB Jan 2028 60.000 call Stock","https://finance.yahoo.com/chart/GLOB280121C00060000","company-specific"]]],
+      ["V.tal",[["Brasil | V.tal compra empresa de infraestrutura móvel AP WIP Tower","https://dplnews.com/brasil-v-tal-compra-empresa-de-infraestrutura-movel-ap-wip-tower/","company-specific"]]]
+];
+var TAG_LABEL = {"must-read":"Must-read","company-specific":"Empresa",
+  "sector-regulatory":"Regulatorio","competitor-read-through":"Concorrente",
+  "broad-tech":"Setor"};
+var RAW = {
+  brazil: {
+    official: [
+      ["Anatel coloca em votação compra da Amazônia 5G pela Unifique","https://telesintese.com.br/anatel-coloca-em-votacao-compra-da-amazonia-5g-pela-unifique/","must-read",0,"",0],
+      ["Vivo inicia oferta de chamadas de voz diretamente pela rede 5G","https://teletime.com.br/30/11/2026/vivo-inicia-oferta-de-chamadas-de-voz-diretamente-pela-rede-5g/","must-read",0,"telesintese.com.br, tiinside.com.br, convergenciadigital.com.br",0],
+      ["Maioria dos acionistas da Desktop concorda em aderir à OPA unificada da Claro","https://valor.globo.com/empresas/noticia/2026/11/30/maioria-dos-acionistas-da-desktop-concorda-em-aderir-a-opa-unificada-da-claro.ghtml","must-read",1,"TELETIME, telesintese.com.br, economia.uol.com.br",0]
+    ],
+    others: [
+      ["TOTVS fecha parceria com Saint Paul para levar casos reais de negócios e gestão ao MBA de IA","https://portal.saladanoticia.com.br/noticia/83392/totvs-fecha-parceria-com-saint-paul-para-levar-casos-reais-de-negocios-e-gestao-ao-mba-de-ia","company-specific",0,"",0],
+      ["Promotora assediada por gerente da TIM receberá indenização de R$ 50 mil","https://www.correio24horas.com.br/brasil/promotora-assediada-por-gerente-da-tim-recebera-indenizacao-de-r-50-mil-1126","company-specific",0,"",0],
+      ["TIM (TIMS3) aprova incorporação da I-Systems, sem emissão de ações","https://visnoinvest.com.br/news/16810/tim-tims3-aprova-incorporacao-da-i-systems-sem-emissao-de-acoes","company-specific",0,"",0],
+      ["Zero rating supera 90% de efetividade no segundo turno das eleições","https://teletime.com.br/30/11/2026/operadoras-zero-rating-segundo-turno/","sector-regulatory",0,"",0],
+      ["Anatel vota extensão até 2028 de acordo para bloquear bets ilegais","https://telesintese.com.br/anatel-vota-extensao-ate-2028-de-acordo-para-bloquear-bets-ilegais/","sector-regulatory",0,"",0],
+      ["Anatel dobra recursos para projeto de transformação digital com a UnB","https://telesintese.com.br/anatel-dobra-recursos-para-projeto-de-transformacao-digital-com-a-unb/","sector-regulatory",0,"",0],
+      ["América Latina fica atrás na conectividade diferenciada do 5G","https://telesintese.com.br/america-latina-fica-atras-na-conectividade-diferenciada-do-5g/","sector-regulatory",0,"",0],
+      ["Giga+ renuncia a outorgas de telefonia móvel e frequências de 2,5 GHz","https://telesintese.com.br/giga-renuncia-a-outorgas-de-telefonia-movel-e-frequencias-de-25-ghz/","sector-regulatory",0,"",0],
+      ["Anatel recoloca o fim da norma 4 no Conselho Diretor. Entidades entram com agravo na Justiça de Brasília","https://convergenciadigital.com.br/governo/anatel-recoloca-o-fim-da-norma-4-no-conselho-diretor-entidades-entram-com-agravo-na-justica-de-brasilia/","sector-regulatory",0,"",0],
+      ["32,8% das empresas ainda não estão plenamente adequadas à LGPD após oito anos da lei","https://tiinside.com.br/30/11/2026/328-das-empresas-ainda-nao-estao-plenamente-adequadas-a-lgpd-apos-oito-anos-da-lei/","sector-regulatory",0,"",0],
+      ["UIT aprova resolução para comunicações na Lua","https://telesintese.com.br/uit-aprova-resolucao-para-comunicacoes-na-lua/","sector-regulatory",0,"",0],
+      ["Amazon desafia Microsoft e Google com pacote de produtividade baseado em IA","https://timesbrasil.com.br/empresas-e-negocios/tecnologia-e-inovacao/amazon-desafia-microsoft-e-google-com-pacote-baseado-em-ia/","competitor-read-through",0,"tecnoblog.net, timesbrasil.com.br",0],
+      ["Amazon lança seu próprio ‘Office’ com IA para editar textos, planilhas e slides","https://exame.com/inteligencia-artificial/amazon-aws-quick-docs-sheets-slides/","competitor-read-through",0,"TechCrunch",0],
+      ["Cyber Monday: Galaxy Watch 9 LTE cai para quase metade do preço no Magalu","https://tecnoblog.net/achados/cyber-monday-galaxy-watch-9-lte-cai-para-quase-metade-do-preco-no-magalu/","competitor-read-through",0,"",0],
+      ["CloudWalk e MP-SP assinam acordo para capacitar equipes do GAECO em IA segurança digital","https://tiinside.com.br/30/11/2026/cloudwalk-e-mp-sp-assinam-acordo-para-capacitar-equipes-do-gaeco-em-ia-seguranca-digital/","broad-tech",0,"",0],
+      ["Dia da Cibersegurança: confiança digital para as comunicações","https://teletime.com.br/30/11/2026/dia-da-ciberseguranca-confianca-digital-para-as-comunicacoes/","broad-tech",0,"",0],
+      ["Black Friday cresce 21,4% no digital e cai 5,8% no físico, mostra Cielo","https://www.ecommercebrasil.com.br/noticias/black-friday-cresce-214-no-digital-e-cai-58-no-fisico-mostra-cielo","broad-tech",0,"",0],
+      ["Global Gate supera 200 clientes com data centers em Blumenau e Vinhedo","https://telesintese.com.br/global-gate-supera-200-clientes-com-data-centers-em-blumenau-e-vinhedo/","broad-tech",0,"",0],
+      ["PRF registra R$ 15,6 milhões em preços para modernizar data center","https://telesintese.com.br/prf-registra-r-156-milhoes-em-precos-para-modernizar-data-center/","broad-tech",0,"",0],
+      ["Black Friday movimenta R$ 11,66 bilhões no e-commerce, alta de 4,4%, segundo Confi","https://www.ecommercebrasil.com.br/noticias/black-friday-movimenta-r-1166-bilhoes-no-e-commerce-alta-de-44-segundo-confi","broad-tech",0,"",0],
+      ["TikTok supera Google como ponto de partida para compras online entre jovens brasileiros","https://www.mobiletime.com.br/noticias/30/11/2026/tiktok-supera-google/","broad-tech",0,"",0],
+      ["Claro obtém compromisso de adesão de 70,2% das ações em circulação da Desktop à oferta de aquisição","https://timesbrasil.com.br/empresas-e-negocios/claro-obtem-compromisso-de-adesao-de-702-das-acoes-em-circulacao-da-desktop-a-oferta-de-aquisicao/","must-read",1,"bnamericas.com",0],
+      ["Irã usou Starlink de Musk para apoiar ataques contra os EUA, diz jornal","https://valor.globo.com/mundo/noticia/2026/11/28/ir-usou-starlink-de-musk-para-apoiar-ataques-contra-os-eua-diz-jornal.ghtml","must-read",1,"cnnbrasil.com.br, cnbc.com, timesbrasil.com.br",0],
+      ["GLOB280121C00060000 Interactive Stock Chart | GLOB Jan 2028 60.000 call Stock","https://finance.yahoo.com/chart/GLOB280121C00060000","company-specific",1,"",0],
+      ["Brasil | V.tal compra empresa de infraestrutura móvel AP WIP Tower","https://dplnews.com/brasil-v-tal-compra-empresa-de-infraestrutura-movel-ap-wip-tower/","company-specific",1,"teletime.com.br",0],
+      ["TIM (TIMS3) fecha contrato com BYD para conectar 200 mil carros no Brasil","https://investidor10.com.br/noticias/tim-tims3-fecha-contrato-com-byd-para-conectar-200-mil-carros-no-brasil-124160/","company-specific",1,"",0],
+      ["Projetos avançam na reta final do ano Legislativo","https://teletime.com.br/27/11/2026/projetos-avancam-na-reta-final-do-ano-legislativo/","sector-regulatory",1,"",0],
+      ["Fortalecimento do Cade dispensaria PL das big techs","https://pipelinevalor.globo.com/mercado/noticia/fortalecimento-do-cade-dispensaria-pl-das-big-techs.ghtml","sector-regulatory",1,"",0],
+      ["5G deve superar 4G na América Latina dois anos depois do mercado mundial","https://telesintese.com.br/5g-deve-superar-4g-na-america-latina-dois-anos-depois-do-mercado-mundial/","sector-regulatory",1,"",0],
+      ["IA agêntica coloca a governança no centro da arquitetura tecnológica","https://tiinside.com.br/30/11/2026/ia-agentica-coloca-a-governanca-no-centro-da-arquitetura-tecnologica/","sector-regulatory",1,"",0],
+      ["Freire defende contrapartidas de infraestrutura digital na oferta de espectro","https://telesintese.com.br/freire-defende-contrapartidas-de-infraestrutura-digital-na-oferta-de-espectro/","sector-regulatory",1,"",0],
+      ["Abrasat e Sindisat repudiam PL que flexibiliza indicação de dirigentes de agências reguladoras","https://telesintese.com.br/abrasat-e-sindisat-repudiam-pl-que-flexibiliza-indicacao-de-dirigentes-de-agencias-reguladoras/","sector-regulatory",1,"",0],
+      ["Anatel formaliza outorga nacional de MVNO para iuh! Digital","https://telesintese.com.br/anatel-formaliza-outorga-nacional-de-mvno-para-iuh-digital/","sector-regulatory",1,"",0],
+      ["Às vésperas do 6G, o 5G ainda tem menos assinaturas que o 4G — mas a virada está próxima","https://exame.com/tecnologia/ia-internet-movel-5g-ericsson/","sector-regulatory",1,"",0],
+      ["MCom destina R$ 250 milhões a financiamento de pequenos provedores de internet","https://telesintese.com.br/mcom-destina-r-250-milhoes-a-financiamento-de-pequenos-provedores-de-internet/","sector-regulatory",1,"",0],
+      ["Comissão do Senado recomenda criação de Agência Nacional de Cibersegurança","https://teletime.com.br/27/11/2026/agencia-nacional-ciberseguranca/","sector-regulatory",1,"telesintese.com.br",0],
+      ["Senado acelera projeto que acaba com quarentena política para diretores da Anatel","https://telesintese.com.br/senado-acelera-projeto-que-acaba-com-quarentena-politica-para-diretores-da-anatel/","sector-regulatory",1,"",0],
+      ["Funttel formaliza contrato de R$ 184,5 milhões com a Finep","https://telesintese.com.br/funttel-formaliza-contrato-de-r-1845-milhoes-com-a-finep/","sector-regulatory",1,"",0],
+      ["Black Friday: papel higiênico lidera entre os mais vendidos no Mercado Livre e na Amazon","https://oglobo.globo.com/economia/negocios/noticia/2026/11/27/black-friday-papel-higienico-lidera-entre-os-mais-vendidos-no-mercado-livre-e-parcelamento-chega-a-27-vezes.ghtml","competitor-read-through",1,"ecommercebrasil.com.br",0],
+      ["Funcionário mete SAP em rolo com startups","https://www.baguete.com.br/noticias/funcionario-mete-sap-em-rolo-com-startups","competitor-read-through",1,"",0],
+      ["Black Friday: Shopee quase dobra ticket por item e vendas de beleza se destacam","https://www.ecommercebrasil.com.br/noticias/black-friday-shopee-quase-dobra-ticket-por-item-e-vendas-de-beleza-se-destacam","competitor-read-through",1,"",0],
+      ["Marketplaces registram alta de 34% nos pedidos durante a Black Friday","https://www.ecommercebrasil.com.br/noticias/marketplaces-registram-alta-de-34-nos-pedidos-durante-a-black-friday","broad-tech",1,"spacemoney.com.br",0],
+      ["O lojista precisa de proximidade com o cliente, e a tecnologia pode ajudar","https://www.ecommercebrasil.com.br/artigos/ia-no-varejo-o-lojista-nao-precisa-de-mais-um-robo-precisa-recuperar-o-controle-da-conversa","broad-tech",1,"",0],
+      ["Empresas de cibersegurança ficam sobrecarregadas e recusam vítimas de ataques em meio a avanço de invasões com IA","https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/11/30/empresas-de-ciberseguranca-ficam-sobrecarregadas-e-recusam-vitimas-de-ataques-em-meio-a-avanco-de-invasoes-com-ia.ghtml","broad-tech",1,"",0],
+      ["Black Friday registra quase 3 mil tentativas de fraude no e-commerce","https://telesintese.com.br/black-friday-registra-quase-3-mil-tentativas-de-fraude-no-e-commerce/","broad-tech",1,"",0],
+      ["Black Friday movimenta R$ 5,45 bilhões no comércio eletrônico brasileiro","https://www.ecommercebrasil.com.br/noticias/black-friday-movimenta-r-545-bilhoes-no-comercio-eletronico-brasileiro","broad-tech",1,"",0],
+      ["E-commerce cresce 13,4% e puxa Black Friday nos Estados Unidos","https://www.ecommercebrasil.com.br/noticias/black-friday-estados-unidos-ecommerce-vendas-2026","broad-tech",1,"",0],
+      ["Página de checkout no e-commerce transforma o pós-venda em um ativo estratégico de receita","https://www.ecommercebrasil.com.br/artigos/pagina-de-checkout-no-e-commerce-transforma-o-pos-venda-em-um-ativo-estrategico-de-receita","broad-tech",1,"",0]
+    ]
+  },
+  global: {
+    official: [
+      ["How Starlink Limits Force Ukraine to Fight With the Brakes On","https://www.wsj.com/world/how-starlink-limits-force-ukraine-to-fight-with-the-brakes-on-3fd1d605","company-specific",0,"",0],
+      ["Accenture buys majority stake in Volkswagen-backed engineering group","https://www.ft.com/content/fadfdf44-69c4-40e7-8bc5-5b2c92166490?syn-25a6b1a6=1","competitor-read-through",0,"reuters.com, startupfortune.com",0],
+      ["Amazon's AWS adds tools to Quick productivity software to rival Google, Microsoft","https://www.reuters.com/business/retail-consumer/amazons-aws-adds-tools-quick-productivity-software-rival-google-microsoft-2026-11-30/","competitor-read-through",0,"",0],
+      ["Amazon Angles to Take On Nvidia With Its Own AI Chip Business","https://www.bloomberg.com/news/features/2026-11-29/amazon-s-ai-chip-ambitions-set-it-on-a-course-to-compete-with-nvidia","competitor-read-through",1,"",0],
+      ["Microchip Technology to Spin Off Data Center Solutions Business; Raises 3Q Revenue Guidance","https://www.wsj.com/business/retail/microchip-technology-to-spin-off-data-center-solutions-business-raises-3q-revenue-guidance-1bd46fe2","broad-tech",1,"",0],
+      ["German software firm SAP is reportedly cutting at least 10,000 jobs in AI push","https://www.cnbc.com/2026/11/27/sap-job-cuts-ai-restructuring.html","competitor-read-through",1,"",0]
+    ],
+    others: [
+      ["What Does Accenture (ACN) Gain From Its New AI Engineering Deal?","https://finance.yahoo.com/technology/ai/articles/does-accenture-acn-gain-ai-171306194.html","competitor-read-through",0,"",0],
+      ["Volkswagen e Accenture criam joint-venture de IA para engenharia","https://www.mobiletime.com.br/noticias/30/11/2026/volkswagen-e-accenture-c/","competitor-read-through",0,"marketscreener.com",0],
+      ["Apple fecha acordo para ter notícias na Siri AI","https://www.mobiletime.com.br/noticias/30/11/2026/apple-siri-ai-noticias/","broad-tech",0,"IT Forum, TechCrunch",0],
+      ["Accenture to take majority stake in VW development subsidiary IAV","https://www.marketscreener.com/news/accenture-to-take-majority-stake-in-vw-development-subsidiary-iav-ce7851dedf88f224","broad-tech",0,"",0],
+      ["Cisco e AWS lançam solução de cibersegurança com IA agêntica","https://telesintese.com.br/cisco-e-aws-lancam-solucao-de-ciberseguranca-com-ia-agentica/","broad-tech",0,"",0],
+      ["Anthropic, OpenAI CEOs Call for Reining in Advanced AI Systems","https://www.bloomberg.com/news/articles/2026-11-30/anthropic-delays-new-model-urges-rules-to-slow-ai-development","broad-tech",0,"",0],
+      ["Anthropic adia lançamento de seu próximo LLM para janeiro","https://www.mobiletime.com.br/noticias/30/11/2026/anthropic-llm-adiado/","broad-tech",0,"",0],
+      ["Mercado de orquestração de agentes de IA deve atingir US$ 3,8 bilhões até 2029, aponta NTT Data","https://itforum.com.br/noticias/mercado-orquestracao-agentes-de-ia-ntt-data/","broad-tech",0,"",0],
+      ["Google amplia controle sobre uso do histórico de serviços no treinamento de IA","https://itforum.com.br/noticias/google-amplia-controle-treinamento-de-ia/","broad-tech",0,"",0],
+      ["Escândalo envolvendo a Nvidia aumenta pressão sobre acesso da China à tecnologia de chips americana","https://valor.globo.com/inovacao/noticia/2026/11/30/escandalo-envolvendo-a-nvidia-aumenta-pressao-sobre-acesso-da-china-a-tecnologia-de-chips-americana.ghtml","broad-tech",0,"",0],
+      ["Quality Digital cobre 90% do N1 de TI com IA e eleva produtividade","https://itforum.com.br/ia-outsourcing-ti-automacao-n1/","broad-tech",0,"",0],
+      ["Metade das áreas de RH não mede impacto da IA, aponta estudo","https://itforum.com.br/metade-rh-nao-mede-impacto-da-ia/","broad-tech",0,"",0],
+      ["Gartner: IA vai empregar mais do que demitir até 2030","https://convergenciadigital.com.br/inovacao/gartner-ia-vai-empregar-mais-do-que-demitir-ate-2030/","broad-tech",0,"",0],
+      ["A Samsung Heavy planeja construir o primeiro grande data center flutuante do mundo","https://valor.globo.com/inovacao/noticia/2026/11/30/a-samsung-heavy-planeja-construir-o-primeiro-grande-data-center-flutuante-do-mundo.ghtml","broad-tech",0,"",0],
+      ["Motiva integra dados operacionais ao ChatGPT em estratégia de inteligência artificial","https://itforum.com.br/noticias/motiva-integra-dados-operacionais-chatgpt/","broad-tech",0,"",0],
+      ["5G deve ultrapassar 4G globalmente em 2027, estima Ericsson","https://teletime.com.br/30/11/2026/5g-ericsson-2027/","sector-regulatory",1,"",0],
+      ["Rakuten Mobile to lean on Samsung in next 5G splurge","https://www.lightreading.com/5g/rakuten-mobile-to-lean-on-samsung-in-next-5g-splurge","sector-regulatory",1,"",0],
+      ["SAP's Cloud Revenues Rise 25% in Q3: Can the Momentum Continue?","https://finance.yahoo.com/technology/ai/articles/saps-cloud-revenues-rise-25-110400382.html","competitor-read-through",1,"",0],
+      ["Weekly earnings agenda: Marvell, Salesforce and Inditex (Zara) reporting","https://www.marketscreener.com/news/weekly-earnings-agenda-marvell-salesforce-and-inditex-zara-reporting-ce7851ded88bf42c","competitor-read-through",1,"seekingalpha.com",0],
+      ["Dahua Technology to Acquire 35% Stake in Huashi Zhijian for Zero Consideration","https://www.marketscreener.com/news/dahua-technology-to-acquire-35-stake-in-huashi-zhijian-for-zero-consideration-ce7851dedb8cf021","competitor-read-through",1,"",0],
+      ["Jensen Huang’s Congress Hearings, Reports From Marvell And Salesforce To Keep AI Investors Busy This Week","https://finance.yahoo.com/technology/ai/articles/jensen-huang-congress-hearings-reports-061500984.html","competitor-read-through",1,"finance.yahoo.com",0],
+      ["Salesforce : and AWS Bring Trusted Business Context to the AI tools Where Teams Work","https://www.marketscreener.com/news/salesforce-and-aws-bring-trusted-business-context-to-the-ai-tools-where-teams-work-ce7851dedf8aff2c","competitor-read-through",1,"",0],
+      ["Why AI-first approaches are not producing results - an Infosys perspective on one of 2026's most-pressing enterprise questions","https://diginomica.com/why-ai-first-approaches-are-not-producing-results-infosys-perspective-one-2026s-most-pressing","competitor-read-through",1,"",0],
+      ["Top de linha: Galaxy S25 Ultra fica muito mais barato na Cyber Monday do AliExpress","https://tecnoblog.net/achados/top-de-linha-galaxy-s25-ultra-esta-mais-barato-na-cyber-monday-do-magalu/","competitor-read-through",1,"",0],
+      ["Galaxy S26 Plus (512 GB) tem descontaço histórico na Black do Mercado Livre","https://tecnoblog.net/achados/galaxy-s26-plus-512-gb-alcanca-menor-preco-historico-na-black-do-mercado-livre/","competitor-read-through",1,"",0],
+      ["Anthropic cria regra para impedir que sua IA se desenvolva muito rápido","https://g1.globo.com/tecnologia/noticia/2026/11/30/anthropic-impoe-espera-de-14-dias-para-evitar-que-ia-acelere-o-proprio-desenvolvimento.ghtml","broad-tech",1,"",0],
+      ["Nvidia strengthens AI chip export controls as Jensen Huang heads to Congress","https://www.cnbc.com/2026/11/30/nvidia-ai-chip-export-controls-jensen-huang.html","broad-tech",1,"",0],
+      ["Anthropic delays next AI model pretraining until January, Amodei says in new safety post","https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html","broad-tech",1,"FT Technology",0],
+      ["Tech on a tear but Nvidia CEO testimony looms over the AI trade","https://www.cnbc.com/2026/11/30/tech-on-a-tear-but-nvidia-ceo-testimony-looms-over-the-ai-trade.html","broad-tech",1,"",0],
+      ["China-U.S. AI gap could widen as Washington cracks down on chip access","https://www.cnbc.com/2026/11/30/us-chip-curbs-china-ai-models.html","broad-tech",1,"",0],
+      ["AI data center boom strains construction labor across the U.S.","https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html","broad-tech",1,"",0],
+      ["Google DeepMind chief says recent leap in AI capabilities is from self-improvement","https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1?syn-25a6b1a6=1","broad-tech",1,"",0],
+      ["Inteligência artificial no ERP: da análise de dados à execução de tarefas","https://itforum.com.br/artigos/inteligencia-artificial-no-erp-da-analise-de-dados/","broad-tech",1,"",0],
+      ["Escola da Nuvem quer formar 5 mil profissionais de tecnologia em 2027 e empregar ao menos metade deles","https://itforum.com.br/noticias/escola-nuvem-mira-5-mil-profissionais/","broad-tech",1,"",0],
+      ["AOI's $2.2B hyperscaler deal spotlights a swing back to data centers","https://www.lightreading.com/ai-machine-learning/aoi-s-2-2b-hyperscaler-deal-spotlights-a-swing-back-to-data-centers","broad-tech",1,"",0],
+      ["OpenAI says Apple pressured suppliers to shun its devices","https://www.businesstimes.com.sg/companies-markets/openai-says-apple-pressured-suppliers-shun-its-devices","broad-tech",1,"",0]
+    ]
+  }
+};
+
+// Last News (rolling 24h): listas planas ja ordenadas por score desc no
+// pipeline. Sem buckets/quotas — diferente do RAW acima que e' o editorial.
+var RAW_LN = {
+  brazil: [
+    ["Anatel coloca em votação compra da Amazônia 5G pela Unifique","https://telesintese.com.br/anatel-coloca-em-votacao-compra-da-amazonia-5g-pela-unifique/","30/11 15:17"],
+      ["Maioria dos acionistas da Desktop concorda em aderir à OPA unificada da Claro","https://valor.globo.com/empresas/noticia/2026/11/30/maioria-dos-acionistas-da-desktop-concorda-em-aderir-a-opa-unificada-da-claro.ghtml","30/11 08:47"],
+      ["Claro obtém compromisso de adesão de 70,2% das ações em circulação da Desktop à oferta de aquisição","https://timesbrasil.com.br/empresas-e-negocios/claro-obtem-compromisso-de-adesao-de-702-das-acoes-em-circulacao-da-desktop-a-oferta-de-aquisicao/","30/11 10:28"],
+      ["Zero rating supera 90% de efetividade no segundo turno das eleições","https://teletime.com.br/30/11/2026/operadoras-zero-rating-segundo-turno/","30/11 16:57"],
+      ["Marketplaces registram alta de 34% nos pedidos durante a Black Friday","https://www.ecommercebrasil.com.br/noticias/marketplaces-registram-alta-de-34-nos-pedidos-durante-a-black-friday","30/11 10:08"],
+      ["Vivo inicia oferta de chamadas de voz diretamente pela rede 5G","https://teletime.com.br/30/11/2026/vivo-inicia-oferta-de-chamadas-de-voz-diretamente-pela-rede-5g/","30/11 15:36"],
+      ["O lojista precisa de proximidade com o cliente, e a tecnologia pode ajudar","https://www.ecommercebrasil.com.br/artigos/ia-no-varejo-o-lojista-nao-precisa-de-mais-um-robo-precisa-recuperar-o-controle-da-conversa","30/11 09:00"],
+      ["Amazon desafia Microsoft e Google com pacote de produtividade baseado em IA","https://timesbrasil.com.br/empresas-e-negocios/tecnologia-e-inovacao/amazon-desafia-microsoft-e-google-com-pacote-baseado-em-ia/","30/11 16:41"],
+      ["Empresas de cibersegurança ficam sobrecarregadas e recusam vítimas de ataques em meio a avanço de invasões com IA","https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/11/30/empresas-de-ciberseguranca-ficam-sobrecarregadas-e-recusam-vitimas-de-ataques-em-meio-a-avanco-de-invasoes-com-ia.ghtml","30/11 10:17"],
+      ["CloudWalk e MP-SP assinam acordo para capacitar equipes do GAECO em IA segurança digital","https://tiinside.com.br/30/11/2026/cloudwalk-e-mp-sp-assinam-acordo-para-capacitar-equipes-do-gaeco-em-ia-seguranca-digital/","30/11 10:26"],
+      ["Dia da Cibersegurança: confiança digital para as comunicações","https://teletime.com.br/30/11/2026/dia-da-ciberseguranca-confianca-digital-para-as-comunicacoes/","30/11 15:49"],
+      ["Black Friday cresce 21,4% no digital e cai 5,8% no físico, mostra Cielo","https://www.ecommercebrasil.com.br/noticias/black-friday-cresce-214-no-digital-e-cai-58-no-fisico-mostra-cielo","30/11 15:05"],
+      ["Global Gate supera 200 clientes com data centers em Blumenau e Vinhedo","https://telesintese.com.br/global-gate-supera-200-clientes-com-data-centers-em-blumenau-e-vinhedo/","30/11 19:33"],
+      ["Anatel vota extensão até 2028 de acordo para bloquear bets ilegais","https://telesintese.com.br/anatel-vota-extensao-ate-2028-de-acordo-para-bloquear-bets-ilegais/","30/11 15:32"],
+      ["PRF registra R$ 15,6 milhões em preços para modernizar data center","https://telesintese.com.br/prf-registra-r-156-milhoes-em-precos-para-modernizar-data-center/","30/11 14:18"],
+      ["Black Friday movimenta R$ 11,66 bilhões no e-commerce, alta de 4,4%, segundo Confi","https://www.ecommercebrasil.com.br/noticias/black-friday-movimenta-r-1166-bilhoes-no-e-commerce-alta-de-44-segundo-confi","30/11 17:03"],
+      ["E-commerce cresce 13,4% e puxa Black Friday nos Estados Unidos","https://www.ecommercebrasil.com.br/noticias/black-friday-estados-unidos-ecommerce-vendas-2026","30/11 10:13"],
+      ["Página de checkout no e-commerce transforma o pós-venda em um ativo estratégico de receita","https://www.ecommercebrasil.com.br/artigos/pagina-de-checkout-no-e-commerce-transforma-o-pos-venda-em-um-ativo-estrategico-de-receita","30/11 06:00"],
+      ["TikTok supera Google como ponto de partida para compras online entre jovens brasileiros","https://www.mobiletime.com.br/noticias/30/11/2026/tiktok-supera-google/","30/11 16:30"],
+      ["Para evitar multas, Meta vai facilitar denúncias de conteúdo ilegal na União Europeia","https://g1.globo.com/tecnologia/noticia/2026/11/30/para-evitar-multas-meta-vai-facilitar-denuncias-de-conteudo-ilegal-na-uniao-europeia.ghtml","30/11 09:13"],
+      ["Anatel dobra recursos para projeto de transformação digital com a UnB","https://telesintese.com.br/anatel-dobra-recursos-para-projeto-de-transformacao-digital-com-a-unb/","30/11 14:54"],
+      ["Austrália, pressionada, congela data center de gigante de IA","https://convergenciadigital.com.br/mercado/australia-pressionada-congela-data-center-de-gigante-de-ia/","30/11 17:39"],
+      ["TOTVS fecha parceria com Saint Paul para levar casos reais de negócios e gestão ao MBA de IA","https://portal.saladanoticia.com.br/noticia/83392/totvs-fecha-parceria-com-saint-paul-para-levar-casos-reais-de-negocios-e-gestao-ao-mba-de-ia","30/11 15:31"],
+      ["Brasil desenvolve foguete para colocar satélites de até 40 kg em órbita","https://telesintese.com.br/brasil-desenvolve-foguete-para-colocar-satelites-de-ate-40-kg-em-orbita/","30/11 15:53"],
+      ["MCTI reconhece chip para identificação veicular desenvolvido pela Ceitec","https://telesintese.com.br/mcti-reconhece-chip-para-identificacao-veicular-desenvolvido-pela-ceitec/","30/11 14:14"],
+      ["6G poderá usar computação quântica pela nuvem, diz pesquisador","https://telesintese.com.br/6g-podera-usar-computacao-quantica-pela-nuvem-diz-pesquisador/","30/11 13:18"],
+      ["Soberania digital se mede por quem controla o dado: o que o Brasil pode aprender com a corrida global pela nuvem soberana","https://tiinside.com.br/30/11/2026/soberania-digital-se-mede-por-quem-controla-o-dado-o-que-o-brasil-pode-aprender-com-a-corrida-global-pela-nuvem-soberana/","30/11 10:02"],
+      ["Black Friday on-line decepciona na semana e vai melhor no mês","https://valor.globo.com/empresas/noticia/2026/11/30/black-friday-on-line-decepciona-na-semana-e-vai-melhor-no-mes.ghtml","30/11 17:19"],
+      ["Promotora assediada por gerente da TIM receberá indenização de R$ 50 mil","https://www.correio24horas.com.br/brasil/promotora-assediada-por-gerente-da-tim-recebera-indenizacao-de-r-50-mil-1126","30/11 15:36"],
+      ["Ada e Cia de Talentos anunciam fusão para disputar mercado de recrutamento com IA","https://exame.com/negocios/ada-e-cia-de-talentos-anunciam-fusao-para-disputar-mercado-de-recrutamento-com-ia/","30/11 06:04"],
+      ["Amazon lança seu próprio ‘Office’ com IA para editar textos, planilhas e slides","https://exame.com/inteligencia-artificial/amazon-aws-quick-docs-sheets-slides/","30/11 06:37"],
+      ["Funcionário mete SAP em rolo com startups","https://www.baguete.com.br/noticias/funcionario-mete-sap-em-rolo-com-startups","30/11 09:01"],
+      ["TIM (TIMS3) aprova incorporação da I-Systems, sem emissão de ações","https://visnoinvest.com.br/news/16810/tim-tims3-aprova-incorporacao-da-i-systems-sem-emissao-de-acoes","30/11 18:26"],
+      ["De vendedor de queijos a investidor em data centers: jovem empresário aposta R$ 23 milhões em infraestrutura digital","https://tiinside.com.br/30/11/2026/de-vendedor-de-queijos-a-investidor-em-data-centers-jovem-empresario-aposta-r-23-milhoes-em-infraestrutura-digital/","30/11 14:47"],
+      ["América Latina fica atrás na conectividade diferenciada do 5G","https://telesintese.com.br/america-latina-fica-atras-na-conectividade-diferenciada-do-5g/","30/11 15:01"],
+      ["Data centers da Eletrobras e da Santo Agostinho avançam no Nordeste","https://telesintese.com.br/data-centers-da-eletrobras-e-da-santo-agostinho-avancam-no-nordeste/","30/11 13:58"],
+      ["5G deve superar 4G na América Latina dois anos depois do mercado mundial","https://telesintese.com.br/5g-deve-superar-4g-na-america-latina-dois-anos-depois-do-mercado-mundial/","30/11 13:31"],
+      ["IA agêntica coloca a governança no centro da arquitetura tecnológica","https://tiinside.com.br/30/11/2026/ia-agentica-coloca-a-governanca-no-centro-da-arquitetura-tecnologica/","30/11 10:22"],
+      ["Serpro testa Split Payment com 20 empresas","https://convergenciadigital.com.br/governo/serpro-testa-split-payment-com-20-empresas/","30/11 15:12"],
+      ["Comércio agêntico no e-commerce: por que o backoffice virou vitrine","https://www.ecommercebrasil.com.br/artigos/comercio-agentico-no-e-commerce-por-que-o-backoffice-virou-vitrine","30/11 13:00"],
+      ["Apple retoma linha vermelha no Brasil; iPhone fica de fora da coleção RED","https://g1.globo.com/tecnologia/noticia/2026/11/30/apple-produtos-vermelhos.ghtml","30/11 11:30"],
+      ["Brasil | V.tal compra empresa de infraestrutura móvel AP WIP Tower","https://dplnews.com/brasil-v-tal-compra-empresa-de-infraestrutura-movel-ap-wip-tower/","30/11 12:03"],
+      ["Giga+ renuncia a outorgas de telefonia móvel e frequências de 2,5 GHz","https://telesintese.com.br/giga-renuncia-a-outorgas-de-telefonia-movel-e-frequencias-de-25-ghz/","30/11 15:26"],
+      ["Tarifa de Trump tem objetivo de frear regulação de big techs no Brasil","https://itforum.com.br/noticias/tarifas-eua-pressao-brasil-big-techs/","30/11 11:38"],
+      ["Anatel recoloca o fim da norma 4 no Conselho Diretor. Entidades entram com agravo na Justiça de Brasília","https://convergenciadigital.com.br/governo/anatel-recoloca-o-fim-da-norma-4-no-conselho-diretor-entidades-entram-com-agravo-na-justica-de-brasilia/","30/11 17:03"],
+      ["Às vésperas do 6G, o 5G ainda tem menos assinaturas que o 4G — mas a virada está próxima","https://exame.com/tecnologia/ia-internet-movel-5g-ericsson/","30/11 12:48"],
+      ["Parecer sobre regulação das big techs aponta impactos para consumidores","https://tiinside.com.br/30/11/2026/parecer-sobre-regulacao-das-big-techs-aponta-impactos-para-consumidores/","30/11 17:55"],
+      ["32,8% das empresas ainda não estão plenamente adequadas à LGPD após oito anos da lei","https://tiinside.com.br/30/11/2026/328-das-empresas-ainda-nao-estao-plenamente-adequadas-a-lgpd-apos-oito-anos-da-lei/","30/11 16:58"],
+      ["UIT aprova resolução para comunicações na Lua","https://telesintese.com.br/uit-aprova-resolucao-para-comunicacoes-na-lua/","30/11 16:32"],
+      ["ANPD encerra hoje consulta sobre novas regras para aplicação de multas","https://telesintese.com.br/anpd-encerra-hoje-consulta-sobre-novas-regras-para-aplicacao-de-multas/","30/11 16:08"],
+      ["Telebras executa 22,3% do orçamento de investimentos até outubro","https://telesintese.com.br/telebras-executa-223-do-orcamento-de-investimentos-ate-outubro/","30/11 14:42"],
+      ["Cyber Monday: Galaxy Watch 9 LTE cai para quase metade do preço no Magalu","https://tecnoblog.net/achados/cyber-monday-galaxy-watch-9-lte-cai-para-quase-metade-do-preco-no-magalu/","30/11 17:09"],
+      ["Ericsson adia projeção de FWA e fala de desafios no Brasil","https://telesintese.com.br/ericsson-adia-projecao-de-fwa-e-fala-de-desafios-no-brasil/","30/11 18:40"],
+      ["TikTok lança ferramenta de reserva de experiências turísticas no Brasil","https://www.mobiletime.com.br/noticias/30/11/2026/tiktok-lanca-ferramenta/","30/11 19:42"]
+  ],
+  global: [
+    ["What Does Accenture (ACN) Gain From Its New AI Engineering Deal?","https://finance.yahoo.com/technology/ai/articles/does-accenture-acn-gain-ai-171306194.html","30/11 14:13"],
+      ["Apple fecha acordo para ter notícias na Siri AI","https://www.mobiletime.com.br/noticias/30/11/2026/apple-siri-ai-noticias/","30/11 18:56"],
+      ["Accenture buys majority stake in Volkswagen-backed engineering group","https://www.ft.com/content/fadfdf44-69c4-40e7-8bc5-5b2c92166490?syn-25a6b1a6=1","30/11 14:01"],
+      ["Amazon's AWS adds tools to Quick productivity software to rival Google, Microsoft","https://www.reuters.com/business/retail-consumer/amazons-aws-adds-tools-quick-productivity-software-rival-google-microsoft-2026-11-30/","30/11 05:05"],
+      ["Amazon unveils AI-powered word processor, spreadsheet apps to challenge Microsoft","https://www.cnbc.com/2026/11/30/aws-quick-docs-sheets-slides-microsoft.html","30/11 05:01"],
+      ["Amazon, Microsoft cloud units to fall under new onerous Big Tech gatekeeper rules, sources say","https://www.reuters.com/legal/litigation/amazon-microsoft-cloud-units-fall-under-new-onerous-big-tech-gatekeeper-rules-2026-11-30/","30/11 15:01"],
+      ["SAP's Cloud Revenues Rise 25% in Q3: Can the Momentum Continue?","https://finance.yahoo.com/technology/ai/articles/saps-cloud-revenues-rise-25-110400382.html","30/11 08:04"],
+      ["Weekly earnings agenda: Marvell, Salesforce and Inditex (Zara) reporting","https://www.marketscreener.com/news/weekly-earnings-agenda-marvell-salesforce-and-inditex-zara-reporting-ce7851ded88bf42c","30/11 04:42"],
+      ["Dahua Technology to Acquire 35% Stake in Huashi Zhijian for Zero Consideration","https://www.marketscreener.com/news/dahua-technology-to-acquire-35-stake-in-huashi-zhijian-for-zero-consideration-ce7851dedb8cf021","30/11 02:33"],
+      ["Volkswagen e Accenture criam joint-venture de IA para engenharia","https://www.mobiletime.com.br/noticias/30/11/2026/volkswagen-e-accenture-c/","30/11 19:40"],
+      ["Accenture to take majority stake in VW development subsidiary IAV","https://www.marketscreener.com/news/accenture-to-take-majority-stake-in-vw-development-subsidiary-iav-ce7851dedf88f224","30/11 09:55"],
+      ["Jensen Huang’s Congress Hearings, Reports From Marvell And Salesforce To Keep AI Investors Busy This Week","https://finance.yahoo.com/technology/ai/articles/jensen-huang-congress-hearings-reports-061500984.html","30/11 03:15"],
+      ["Cisco e AWS lançam solução de cibersegurança com IA agêntica","https://telesintese.com.br/cisco-e-aws-lancam-solucao-de-ciberseguranca-com-ia-agentica/","30/11 19:12"],
+      ["Microchip Technology to Spin Off Data Center Solutions Business; Raises 3Q Revenue Guidance","https://www.wsj.com/business/retail/microchip-technology-to-spin-off-data-center-solutions-business-raises-3q-revenue-guidance-1bd46fe2","30/11 08:51"],
+      ["Anthropic, OpenAI CEOs Call for Reining in Advanced AI Systems","https://www.bloomberg.com/news/articles/2026-11-30/anthropic-delays-new-model-urges-rules-to-slow-ai-development","30/11 16:32"],
+      ["Accenture Partners With Databricks on AI for Federal Agencies","https://www.marketscreener.com/news/accenture-partners-with-databricks-on-ai-for-federal-agencies-ce7851dede8bf72c","30/11 11:24"],
+      ["Salesforce : and AWS Bring Trusted Business Context to the AI tools Where Teams Work","https://www.marketscreener.com/news/salesforce-and-aws-bring-trusted-business-context-to-the-ai-tools-where-teams-work-ce7851dedf8aff2c","30/11 10:14"],
+      ["Anthropic cria regra para impedir que sua IA se desenvolva muito rápido","https://g1.globo.com/tecnologia/noticia/2026/11/30/anthropic-impoe-espera-de-14-dias-para-evitar-que-ia-acelere-o-proprio-desenvolvimento.ghtml","30/11 13:16"],
+      ["Nvidia strengthens AI chip export controls as Jensen Huang heads to Congress","https://www.cnbc.com/2026/11/30/nvidia-ai-chip-export-controls-jensen-huang.html","30/11 13:01"],
+      ["Why AI-first approaches are not producing results - an Infosys perspective on one of 2026's most-pressing enterprise questions","https://diginomica.com/why-ai-first-approaches-are-not-producing-results-infosys-perspective-one-2026s-most-pressing","30/11 07:35"],
+      ["Anthropic adia lançamento de seu próximo LLM para janeiro","https://www.mobiletime.com.br/noticias/30/11/2026/anthropic-llm-adiado/","30/11 19:03"],
+      ["Anthropic delays next AI model pretraining until January, Amodei says in new safety post","https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html","30/11 12:32"],
+      ["Tech on a tear but Nvidia CEO testimony looms over the AI trade","https://www.cnbc.com/2026/11/30/tech-on-a-tear-but-nvidia-ceo-testimony-looms-over-the-ai-trade.html","30/11 08:54"],
+      ["Nvidia-backed Sakana AI CEO says foundation models are among history’s fastest-depreciating assets","https://www.cnbc.com/2026/11/30/nvidia-sakana-ai-foundation-models-depreciate.html","30/11 04:20"],
+      ["Top de linha: Galaxy S25 Ultra fica muito mais barato na Cyber Monday do AliExpress","https://tecnoblog.net/achados/top-de-linha-galaxy-s25-ultra-esta-mais-barato-na-cyber-monday-do-magalu/","30/11 11:36"],
+      ["Mercado de orquestração de agentes de IA deve atingir US$ 3,8 bilhões até 2029, aponta NTT Data","https://itforum.com.br/noticias/mercado-orquestracao-agentes-de-ia-ntt-data/","30/11 15:45"],
+      ["China-U.S. AI gap could widen as Washington cracks down on chip access","https://www.cnbc.com/2026/11/30/us-chip-curbs-china-ai-models.html","29/11 20:03"],
+      ["Anthropic propõe 5 princípios para lei de IA e adia próximo modelo","https://itforum.com.br/noticias/regulacao-inteligencia-artificial-anthropic-2/","30/11 15:34"],
+      ["Google amplia controle sobre uso do histórico de serviços no treinamento de IA","https://itforum.com.br/noticias/google-amplia-controle-treinamento-de-ia/","30/11 18:41"],
+      ["5G deve ultrapassar 4G globalmente em 2027, estima Ericsson","https://teletime.com.br/30/11/2026/5g-ericsson-2027/","30/11 13:02"],
+      ["Escândalo envolvendo a Nvidia aumenta pressão sobre acesso da China à tecnologia de chips americana","https://valor.globo.com/inovacao/noticia/2026/11/30/escandalo-envolvendo-a-nvidia-aumenta-pressao-sobre-acesso-da-china-a-tecnologia-de-chips-americana.ghtml","30/11 19:08"],
+      ["Quality Digital cobre 90% do N1 de TI com IA e eleva produtividade","https://itforum.com.br/ia-outsourcing-ti-automacao-n1/","30/11 18:40"],
+      ["Metade das áreas de RH não mede impacto da IA, aponta estudo","https://itforum.com.br/metade-rh-nao-mede-impacto-da-ia/","30/11 18:02"],
+      ["Inteligência artificial no ERP: da análise de dados à execução de tarefas","https://itforum.com.br/artigos/inteligencia-artificial-no-erp-da-analise-de-dados/","30/11 09:18"],
+      ["Escola da Nuvem quer formar 5 mil profissionais de tecnologia em 2027 e empregar ao menos metade deles","https://itforum.com.br/noticias/escola-nuvem-mira-5-mil-profissionais/","30/11 08:29"],
+      ["AOI's $2.2B hyperscaler deal spotlights a swing back to data centers","https://www.lightreading.com/ai-machine-learning/aoi-s-2-2b-hyperscaler-deal-spotlights-a-swing-back-to-data-centers","30/11 11:00"],
+      ["Anthropic planeja anúncio sobre segurança da criptografia pós-quântica, dizem fontes","https://valor.globo.com/empresas/noticia/2026/11/30/anthropic-planeja-anncio-sobre-segurana-da-criptografia-ps-quntica-dizem-fontes.ghtml",""],
+      ["Por que esse estado na Austrália disse não para um data center da Anthropic","https://exame.com/inteligencia-artificial/anthropic-data-center-australia-queensland/","30/11 14:14"],
+      ["Gartner: IA vai empregar mais do que demitir até 2030","https://convergenciadigital.com.br/inovacao/gartner-ia-vai-empregar-mais-do-que-demitir-ate-2030/","30/11 17:49"],
+      ["A Samsung Heavy planeja construir o primeiro grande data center flutuante do mundo","https://valor.globo.com/inovacao/noticia/2026/11/30/a-samsung-heavy-planeja-construir-o-primeiro-grande-data-center-flutuante-do-mundo.ghtml","30/11 19:16"],
+      ["Motiva integra dados operacionais ao ChatGPT em estratégia de inteligência artificial","https://itforum.com.br/noticias/motiva-integra-dados-operacionais-chatgpt/","30/11 14:39"],
+      ["Nvidia puts new compliance chief under CEO Huang, raising governance concerns","https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/","30/11 13:57"],
+      ["Participação da IA generativa no tráfego móvel cresce cinco vezes em 18 meses, aponta Ericsson","https://itforum.com.br/noticias/trafego-ia-cresce-cinco-vezes-ericsson/","30/11 11:43"],
+      ["Nvidia’s Huang heads to Washington facing tough questions","https://www.ft.com/content/ceb9b791-b771-44d5-9b79-39f11c67af47?syn-25a6b1a6=1","30/11 08:00"],
+      ["Taiwan's Gigabyte traces banned Nvidia chips reportedly in China to Malaysian customer","https://www.reuters.com/world/asia-pacific/taiwans-gigabyte-says-it-did-not-introduce-alice-huang-nvidia-ceo-2026-11-30/","29/11 21:32"],
+      ["The US financial system needs updating for the AI revolution","https://www.ft.com/content/eb2b3434-5e23-4483-bcd7-9896971ce8f2","30/11 14:04"],
+      ["Burnham warns of AI ‘tipping point’ after cyber attack on UK welfare system","https://www.ft.com/content/0729dd21-af59-4f59-a1ad-aca66967012f?syn-25a6b1a6=1","30/11 14:19"],
+      ["Europe can beat US and China in industrial AI race, says EU envoy","https://www.ft.com/content/102b6f9e-6351-4b8d-9931-8ba61f9dcdc8?syn-25a6b1a6=1","30/11 07:00"],
+      ["DWP cyber attack will only make politics of AI more fraught","https://www.ft.com/content/3d7fc602-af3c-4cfa-a9d9-893cb7550152?syn-25a6b1a6=1","30/11 06:30"],
+      ["NHS to use AI to identify patients for clinical drug trials in London initiative","https://www.ft.com/content/39bb51eb-cd14-4ef4-acb8-4799319ab5a2?syn-25a6b1a6=1","30/11 02:00"],
+      ["Europe’s business schools race to catch up on AI","https://www.ft.com/content/3c5f164a-98e2-4fcc-b449-95ef16dea93a?syn-25a6b1a6=1","30/11 01:30"],
+      ["Cyber Monday sales to top $15 billion in US despite inflation woes, buoyed by new gadgets","https://www.reuters.com/business/retail-consumer/cyber-monday-online-spend-set-hit-over-15-billion-adobe-analytics-forecasts-2026-11-30/","30/11 15:35"],
+      ["AI trade's wild November ride batters Nasdaq","https://www.reuters.com/legal/transactional/ai-trades-wild-november-ride-batters-nasdaq-2026-11-30/","30/11 14:21"],
+      ["UK PM cites warning AI capabilities could outpace human control","https://www.reuters.com/technology/uk-pm-cites-warning-ai-capabilities-could-outpace-human-control-2026-11-30/","30/11 12:11"],
+      ["Amodei Calls for ‘Speed Limits’ on Self-Improving AI","https://www.wsj.com/tech/ai/amodei-calls-for-speed-limits-on-self-improving-ai-ae1e7d6a","30/11 13:06"],
+      ["How Congress May Soon Reshape the AI Landscape","https://www.wsj.com/cio-journal/how-congress-may-soon-reshape-the-ai-landscape-d005fc8e","30/11 11:12"],
+      ["AI Stocks Look Cheap, but Skeptics Say It’s a Mirage","https://www.wsj.com/finance/stocks/ai-stocks-look-cheap-but-skeptics-say-its-a-mirage-c42b72a0","29/11 21:01"],
+      ["Giant AI stock listings undercut key source of support for US stocks","https://www.reuters.com/legal/legalindustry/giant-ai-stock-listings-undercut-key-source-support-us-stocks-2026-11-30/","30/11 03:02"],
+      ["Perplexity AI's Comet browser snoops on users who shut off tracking feature, lawsuit claims","https://www.reuters.com/business/perplexity-ais-comet-browser-snoops-users-who-shut-off-tracking-feature-lawsuit-2026-11-30/","30/11 12:32"],
+      ["EXCLUSIVE: Anthropic plans announcement around the security of post-quantum encryption, sources say","https://www.reuters.com/technology/anthropic-plans-announcement-around-security-post-quantum-encryption-sources-say-2026-11-30/","30/11 17:26"]
+  ]
+};
+
+// A DATA DA EDICAO, nao a de hoje, e em pt-BR.
+// O Pages abria com "Sunday, October 25, 2026" sobre a edicao de 23/10, e em
+// ingles (editor, E11/E12): o HTML e' escrito uma vez e lido por dias, entao
+// `new Date()` e' sempre a data de quem abre, nunca a do que esta na tela.
+// O "Gerado:" que o setLastUpdate ja extrai do proprio documento tem a data
+// certa; aqui so' lemos ela antes, pelo mesmo regex.
+function setDataEdicao(){
+  var el = document.getElementById('data-hoje');
+  if (!el) return;
+  var m = document.body.textContent.match(/Gerado:\s*(\d{4})-(\d{2})-(\d{2})/);
+  var d = m ? new Date(+m[1], +m[2]-1, +m[3]) : new Date();
+  var txt = d.toLocaleDateString('pt-BR', {weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+  el.textContent = txt.charAt(0).toUpperCase() + txt.slice(1);
+}
+
+// Backend URL — Cloudflare Pages Functions. POST dispara workflow_dispatch
+// no GitHub Actions. Aceita query params:
+//   ?janela=24h        -> --ultimas-24h (rolling)
+//   ?data=YYYY-MM-DD   -> --data X (regra deduzida do weekday no Python)
+//   sem params         -> default editorial do dia atual
+//
+// Migramos de *.workers.dev (antes ibba-clipping-cron.leonardojdesousa.workers.dev)
+// pra *.pages.dev porque iPhones com iCloud Private Relay bloqueiam workers.dev.
+// Cron continua no Worker (worker-cron.js scheduled handler) — so o trigger
+// browser-side migrou.
+// WORKER_URL removido em 2026-10-21: o endpoint de trigger so' conferia o
+// header Origin, que qualquer cliente escreve a mao. Publicado numa pagina
+// aberta, era um botao para queimar a cota do Inoreader de fora.
+const AVG_URL = "https://ibba-clipping.pages.dev/api/avg-duration";
+const REPO_API = "https://api.github.com/repos/leocintra01/clipping/commits?per_page=1";
+const POLL_MS = 4000;
+const MAX_WAIT_MS = 5 * 60 * 1000;
+const FALLBACK_AVG_SEC = 90;
+
+// =========================================================================
+// runClipping: dispara workflow no Worker e poll-aguarda novo commit no
+// repo publico. Mesmo fluxo da pagina indice (com spinner/progresso/redirect).
+// Funciona em qualquer browser moderno (Safari/Chrome desktop+mobile).
+// =========================================================================
+// Cada aba (Last News / Clipping) tem sua propria .run-status e
+// .run-progress — atualizamos as duas em paralelo via querySelectorAll
+// pra que o usuario veja a mesma feedback em qualquer aba.
+function _setStatus(msg, kind, withSpinner){
+  var els = document.querySelectorAll(".run-status");
+  var inner = "";
+  if (withSpinner) inner += '<span class="spinner"></span>';
+  inner += '<span class="status-text">' + msg + '</span>';
+  for (var i=0;i<els.length;i++) {
+    els[i].className = "run-status visible" + (kind ? " " + kind : "");
+    els[i].innerHTML = inner;
+  }
+}
+function _setProgress(pct){
+  var wraps = document.querySelectorAll(".run-progress");
+  var w = Math.min(100, Math.max(0, pct)) + "%";
+  for (var i=0;i<wraps.length;i++) {
+    wraps[i].classList.add("visible");
+    var bar = wraps[i].querySelector(".bar");
+    if (bar) bar.style.width = w;
+  }
+}
+function _hideProgress(){
+  var wraps = document.querySelectorAll(".run-progress");
+  for (var i=0;i<wraps.length;i++) wraps[i].classList.remove("visible");
+}
+function _fmtTime(sec){ var m=Math.floor(sec/60); var s=Math.max(0,Math.floor(sec%60)); return m+":"+(s<10?"0":"")+s; }
+async function _getLatestCommitSha(){
+  try { var r = await fetch(REPO_API, {headers:{"Accept":"application/vnd.github+json"}}); if(!r.ok) return null; var j = await r.json(); return j[0] && j[0].sha; }
+  catch(e){ return null; }
+}
+async function _getNovoClippingHtml(sha){
+  try {
+    var r = await fetch("https://api.github.com/repos/leocintra01/clipping/commits/"+sha,
+      {headers:{"Accept":"application/vnd.github+json"}});
+    if (!r.ok) return null;
+    var j = await r.json();
+    var f = (j.files||[]).find(function(x){ return /^clipping-.*\.html$/.test(x.filename); });
+    return f ? f.filename : null;
+  } catch(e){ return null; }
+}
+async function _getAvgDuration(){
+  try { var r = await fetch(AVG_URL); if(!r.ok) return FALLBACK_AVG_SEC; var j = await r.json(); return (j && j.avg) || FALLBACK_AVG_SEC; }
+  catch(e){ return FALLBACK_AVG_SEC; }
+}
+async function _waitForPagesUrl(url, maxMs, intervalMs){
+  maxMs = maxMs || 90000; intervalMs = intervalMs || 4000;
+  var inicio = Date.now();
+  while (Date.now() - inicio < maxMs) {
+    try { var r = await fetch(url, {method:'HEAD', cache:'no-store'}); if (r.ok) return true; }
+    catch(e){}
+    await new Promise(function(r){ setTimeout(r, intervalMs); });
+  }
+  return false;
+}
+function _disableButtons(disabled){
+  var ids = ["btn-ln-run", "btn-cl-run"];
+  for (var i=0;i<ids.length;i++) {
+    var el = document.getElementById(ids[i]);
+    if (el) el.disabled = disabled;
+  }
+}
+// runClipping foi desligada em 2026-10-21 junto com os botoes.
+// O clipping roda por cron (Cloudflare Worker -> workflow_dispatch) tres
+// vezes por dia. Disparo manual gasta cota do Inoreader e nao existe mais
+// aqui; se um dia voltar, tem que vir com segredo no POST, nao com Origin.
+function runClipping(){ return false; }
+
+var state={};var selectionCounter=0;
+function init(){state={brazil:{official:[],others:[]},global:{official:[],others:[]}};var secs=["brazil","global"],types=["official","others"];for(var s=0;s<secs.length;s++){for(var t=0;t<types.length;t++){var sec=secs[s],typ=types[t],arr=RAW[sec][typ];for(var i=0;i<arr.length;i++){var isOff=(typ==="official");var prefix=sec[0]+(isOff?"f":"t")+i;state[sec][typ].push({title:arr[i][0],editedTitle:arr[i][0],url:arr[i][1],checked:(isOff||arr[i][5]===1),prio:null,selectedAt:isOff?(selectionCounter++):null,id:prefix,section:sec,tag:(arr[i][2]||""),repetido:(arr[i][3]===1),tambem:(arr[i][4]||""),desviado:(arr[i][5]===1)});}}}}
+function getSource(url){try{return url.replace("https://","").replace("http://","").split("/")[0].replace("www.","");}catch(e){return "";}}
+function allItems(){return state.brazil.official.concat(state.brazil.others,state.global.official,state.global.others);}
+function findItem(id){var all=allItems();for(var i=0;i<all.length;i++){if(all[i].id===id)return all[i];}return null;}
+function renderList(listId,items){var container=document.getElementById(listId);container.innerHTML="";for(var i=0;i<items.length;i++){var item=items[i];var cbId="cb-"+item.id;var wrapper=document.createElement("div");wrapper.className="card-wrapper";var cb=document.createElement("input");cb.type="checkbox";cb.id=cbId;cb.className="native-cb";cb.checked=item.checked;cb.setAttribute("data-id",item.id);cb.addEventListener("change",(function(id){return function(){onCheck(id,this.checked);};})(item.id));wrapper.appendChild(cb);var lbl=document.createElement("label");lbl.htmlFor=cbId;lbl.className="news-card"+(item.checked?" checked":"");lbl.id="card-"+item.id;var checkBox=document.createElement("div");checkBox.className="card-check-box";var visual=document.createElement("div");visual.className="check-visual";checkBox.appendChild(visual);var body=document.createElement("div");body.className="card-body";var titleDiv=document.createElement("div");titleDiv.className="news-title";var a=document.createElement("a");a.href=item.url;a.target="_blank";a.rel="noopener";a.textContent=item.title;a.addEventListener("click",function(e){e.stopPropagation();});titleDiv.appendChild(a);var srcDiv=document.createElement("div");srcDiv.className="news-source";srcDiv.textContent=getSource(item.url);if(item.tag){var tg=document.createElement("span");tg.className="tag-pill tag-"+item.tag;tg.textContent=TAG_LABEL[item.tag]||item.tag;srcDiv.appendChild(tg);}if(item.tambem){var tb=document.createElement("span");tb.className="tambem-em";tb.title="A mesma noticia saiu tambem nestes veiculos";tb.textContent="+ "+item.tambem;srcDiv.appendChild(tb);}if(item.repetido){var rp=document.createElement("span");rp.className="tag-pill tag-repetido";rp.title="Ja apareceu em uma edicao anterior - de hoje ou do dia util anterior";rp.textContent="ja publicado";srcDiv.appendChild(rp);}body.appendChild(titleDiv);body.appendChild(srcDiv);lbl.appendChild(checkBox);lbl.appendChild(body);wrapper.appendChild(lbl);var prioWrap=document.createElement("div");prioWrap.className="card-prio-wrap"+(item.checked?" checked":"");prioWrap.id="priowrap-"+item.id;var sel=document.createElement("select");sel.className="prio-select"+(item.prio?" has-value":"");sel.id="prio-"+item.id;var opts=[["--",""]];for(var k=1;k<=10;k++){opts.push([String(k),String(k)]);}for(var o=0;o<opts.length;o++){var op=document.createElement("option");op.value=opts[o][1];op.textContent=opts[o][0];if(String(item.prio)===opts[o][1])op.selected=true;sel.appendChild(op);}sel.onchange=(function(id){return function(){setPrio(id,this.value);};})(item.id);prioWrap.appendChild(sel);wrapper.appendChild(prioWrap);container.appendChild(wrapper);}}
+function onCheck(id,checked){var item=findItem(id);if(!item)return;item.checked=checked;item.editedTitle=item.title;if(checked){item.selectedAt=selectionCounter++;}else{item.selectedAt=null;item.prio=null;}var card=document.getElementById("card-"+id);if(card){if(checked)card.classList.add("checked");else card.classList.remove("checked");}var pw=document.getElementById("priowrap-"+id);if(pw){if(checked)pw.classList.add("checked");else pw.classList.remove("checked");}updateCounts();renderWhatsApp();}
+function renderTop3(){
+  var bloco=document.getElementById("top3-bloco"), lista=document.getElementById("top3-list");
+  if(!bloco||!lista) return;
+  if(!RAW_TOP3.length){ bloco.hidden=true; return; }
+  lista.innerHTML="";
+  for(var i=0;i<RAW_TOP3.length;i++){
+    var t=RAW_TOP3[i][0], u=RAW_TOP3[i][1], tag=RAW_TOP3[i][2]||"", bucket=RAW_TOP3[i][3]||"";
+    var li=document.createElement("li"); li.className="top3-item";
+    var box=document.createElement("div");
+    var a=document.createElement("a"); a.href=u; a.target="_blank"; a.rel="noopener"; a.textContent=t;
+    box.appendChild(a);
+    var meta=document.createElement("div"); meta.className="top3-meta";
+    meta.appendChild(document.createTextNode(getSource(u)+(bucket?"  ·  "+bucket:"")));
+    if(tag){ var tg=document.createElement("span"); tg.className="tag-pill tag-"+tag;
+             tg.textContent=TAG_LABEL[tag]||tag; meta.appendChild(tg); }
+    box.appendChild(meta); li.appendChild(box); lista.appendChild(li);
+  }
+  bloco.hidden=false;
+}
+function renderEmpresas(){
+  var box=document.getElementById("emp-lista"), cnt=document.getElementById("emp-count");
+  if(!box) return;
+  box.innerHTML="";
+  if(!RAW_EMPRESAS.length){ box.innerHTML='<div class="empty-state">Nenhuma empresa de cobertura nesta edicao.</div>';
+    if(cnt) cnt.textContent="0 empresas"; return; }
+  var tot=0;
+  for(var e=0;e<RAW_EMPRESAS.length;e++){
+    var nome=RAW_EMPRESAS[e][0], itens=RAW_EMPRESAS[e][1]||[];
+    tot+=itens.length;
+    var bloco=document.createElement("section"); bloco.className="emp-bloco";
+    var h=document.createElement("h3"); h.className="emp-nome";
+    h.appendChild(document.createTextNode(nome));
+    var b=document.createElement("span"); b.className="emp-qtd"; b.textContent=itens.length;
+    h.appendChild(b); bloco.appendChild(h);
+    var ul=document.createElement("ul"); ul.className="emp-itens";
+    for(var i=0;i<itens.length;i++){
+      var li=document.createElement("li");
+      var a=document.createElement("a"); a.href=itens[i][1]; a.target="_blank"; a.rel="noopener";
+      a.textContent=itens[i][0]; li.appendChild(a);
+      var m=document.createElement("div"); m.className="emp-meta";
+      m.appendChild(document.createTextNode(getSource(itens[i][1])));
+      var tg=itens[i][2];
+      if(tg){ var p=document.createElement("span"); p.className="tag-pill tag-"+tg;
+              p.textContent=TAG_LABEL[tg]||tg; m.appendChild(p); }
+      li.appendChild(m); ul.appendChild(li);
+    }
+    bloco.appendChild(ul); box.appendChild(bloco);
+  }
+  if(cnt) cnt.textContent=RAW_EMPRESAS.length+" empresas / "+tot+" itens";
+}
+function renderAll(){renderTop3();renderEmpresas();renderList("list-brazil-official",state.brazil.official);renderList("list-brazil-others",state.brazil.others);renderList("list-global-official",state.global.official);renderList("list-global-others",state.global.others);updateCounts();renderWhatsApp();}
+function setPrio(id,val){var item=findItem(id);if(!item)return;item.prio=val||null;var sel=document.getElementById("prio-"+id);if(sel)sel.className="prio-select"+(val?" has-value":"");renderWhatsApp();}
+function updateCounts(){var b=state.brazil.official.concat(state.brazil.others).filter(function(i){return i.checked;}).length;var g=state.global.official.concat(state.global.others).filter(function(i){return i.checked;}).length;function el(id){return document.getElementById(id);}if(el("brazil-count"))el("brazil-count").textContent=b+" selecionada"+(b!==1?"s":"");if(el("global-count"))el("global-count").textContent=g+" selecionada"+(g!==1?"s":"");if(el("stat-brazil"))el("stat-brazil").textContent=b;if(el("stat-global"))el("stat-global").textContent=g;if(el("stat-total"))el("stat-total").textContent=b+g;if(el("whats-count"))el("whats-count").textContent=(b+g)+" noticias";}
+function sortItems(items){var checked=items.filter(function(i){return i.checked;});var withP=checked.filter(function(i){return i.prio;});withP.sort(function(a,b){return Number(a.prio)-Number(b.prio);});var noP=checked.filter(function(i){return !i.prio;});noP.sort(function(a,b){return(a.selectedAt||0)-(b.selectedAt||0);});return withP.concat(noP);}
+function renderWhatsApp(){var bItems=sortItems(state.brazil.official.concat(state.brazil.others));var gItems=sortItems(state.global.official.concat(state.global.others));var container=document.getElementById("whats-news-list");if(!container)return;container.innerHTML="";if(!bItems.length&&!gItems.length){container.innerHTML='<div class="empty-state">Nenhuma noticia selecionada.</div>';return;}function renderSection(label,cssClass,items){if(!items.length)return;var lbl=document.createElement("div");lbl.className="whats-section-label "+cssClass;lbl.textContent=label;container.appendChild(lbl);for(var i=0;i<items.length;i++){var item=items[i];var card=document.createElement("div");card.className="whats-item";var orderDiv=document.createElement("div");orderDiv.className="whats-item-order";orderDiv.textContent=(item.prio?"TOP "+item.prio:"#"+(i+1))+" \u00B7 "+getSource(item.url);card.appendChild(orderDiv);var ta=document.createElement("textarea");ta.className="whats-item-title";ta.value=item.editedTitle;ta.rows=2;ta.addEventListener("input",(function(id){return function(){var it=findItem(id);if(it)it.editedTitle=this.value;};})(item.id));card.appendChild(ta);var urlDiv=document.createElement("div");urlDiv.className="whats-item-url";urlDiv.textContent=item.url;card.appendChild(urlDiv);container.appendChild(card);}}renderSection("> Brazil","brazil",bItems);renderSection("> Global","global",gItems);}
+function copyClipping(){var bItems=sortItems(state.brazil.official.concat(state.brazil.others));var gItems=sortItems(state.global.official.concat(state.global.others));var lines=["*IBBA TMT Daily News*"];if(bItems.length){lines.push("");lines.push("> Brazil");lines.push("");for(var i=0;i<bItems.length;i++){lines.push("- *"+bItems[i].editedTitle+"*");lines.push(bItems[i].url);lines.push("");}}if(gItems.length){lines.push("");lines.push("> Global");lines.push("");for(var j=0;j<gItems.length;j++){lines.push("- *"+gItems[j].editedTitle+"*");lines.push(gItems[j].url);lines.push("");}}var text=lines.join("\n").trim();var btn=document.getElementById("btn-copy");function done(){if(btn){btn.textContent="Copiado!";btn.classList.add("copied");}setTimeout(function(){if(btn){btn.textContent="Copiar para area de transferencia";btn.classList.remove("copied");}},2000);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallback(text,done);});}else{fallback(text,done);}}
+function fallback(text,cb){var ta=document.createElement("textarea");ta.value=text;ta.style.cssText="position:fixed;top:0;left:0;opacity:0;";document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand("copy");cb();}catch(e){}document.body.removeChild(ta);}
+// ===== Main tabs (Last News / Clipping) =====
+// Ao trocar de aba, duas correcoes medidas em 375px:
+//
+// 1) A aba selecionada podia ficar fora de vista. A faixa de subabas rola na
+//    horizontal no celular (as 5 do Clipping somam mais que a largura da tela),
+//    entao "Historico" continuava com a borda direita em 411px de 375 mesmo
+//    depois de clicada — o usuario nao via qual estava ativa.
+//
+// 2) A rolagem VERTICAL era preservada. Estando em 1200px na lista do Brazil e
+//    trocando para Global, voce caia no meio da outra lista, sem contexto.
+//    Volta para o topo do painel, logo abaixo do cabecalho grudado. So' sobe:
+//    se ja estiver acima, nao mexe.
+function _aoTrocarAba(btn){
+  try {
+    if (btn && btn.scrollIntoView) btn.scrollIntoView({inline:"nearest", block:"nearest"});
+    var faixa = btn ? btn.parentElement : null;
+    if (faixa) {
+      var h = document.querySelector(".header");
+      var alturaFixa = h ? h.getBoundingClientRect().height : 0;
+      var topo = faixa.getBoundingClientRect().top + window.pageYOffset - alturaFixa - 8;
+      if (window.pageYOffset > topo) window.scrollTo(0, Math.max(0, topo));
+    }
+  } catch (e) {}
+}
+
+function switchMain(name){
+  var lns = document.getElementById("last-news-section");
+  var cls = document.getElementById("clipping-section");
+  var btnLN = document.getElementById("mtab-lastnews");
+  var btnCL = document.getElementById("mtab-clipping");
+  if (name === "lastnews") {
+    lns.classList.add("active"); cls.classList.remove("active");
+    btnLN.classList.add("active"); btnCL.classList.remove("active");
+  } else {
+    cls.classList.add("active"); lns.classList.remove("active");
+    btnCL.classList.add("active"); btnLN.classList.remove("active");
+  }
+}
+
+// ===== Sub-tabs do Last News (Brazil / Global) =====
+function switchLN(name){
+  var br = document.getElementById("ln-panel-brazil");
+  var gl = document.getElementById("ln-panel-global");
+  var bbtn = document.getElementById("ln-stab-br");
+  var gbtn = document.getElementById("ln-stab-gl");
+  if (name === "brazil") {
+    br.classList.add("active"); gl.classList.remove("active");
+    bbtn.classList.add("active"); gbtn.classList.remove("active");
+  } else {
+    gl.classList.add("active"); br.classList.remove("active");
+    gbtn.classList.add("active"); bbtn.classList.remove("active");
+  }
+  _aoTrocarAba(name === "brazil" ? bbtn : gbtn);
+}
+
+// ===== Sub-tabs do Clipping (Brazil / Global / WhatsApp / Histórico) =====
+function switchClipping(name){
+  var panels = document.querySelectorAll("#clipping-section .tab-panel");
+  for (var i=0;i<panels.length;i++) panels[i].classList.remove("active");
+  var subtabs = document.querySelectorAll("#clipping-section .subtab");
+  for (var j=0;j<subtabs.length;j++) subtabs[j].classList.remove("active");
+  var p = document.getElementById("panel-"+name);
+  if (p) p.classList.add("active");
+  var map = {brazil:"cl-stab-br", global:"cl-stab-gl", empresas:"cl-stab-em", whats:"cl-stab-wa", historico:"cl-stab-hi"};
+  var t = document.getElementById(map[name]);
+  if (t) { t.classList.add("active"); _aoTrocarAba(t); }
+  // Lazy-load do Historico: so' fetcha a API do GitHub quando o user
+  // clica na aba. Evita gastar requests (60/h sem auth) em quem nunca
+  // abre o historico. Cacheado depois do 1o fetch.
+  if (name === "historico") loadHistorico();
+}
+
+// ===== Histórico de runs (sub-aba do Clipping) =====
+// Le /contents/ do repo publico (leocintra01/clipping) via GitHub API
+// anonimous (sem auth, 60 req/h/IP — suficiente). Filtra clipping-*.html,
+// agrupa por data, renderiza igual ao archive.html.
+var _histLoaded = false;
+var _HIST_WEEKDAYS = ["Domingo","Segunda-feira","Terça-feira","Quarta-feira",
+                      "Quinta-feira","Sexta-feira","Sábado"];
+function _histCurrentFilename(){
+  var seg = location.pathname.split("/").pop();
+  return /^clipping-.*\.html$/.test(seg) ? seg : "";
+}
+async function loadHistorico(){
+  if (_histLoaded) return;
+  var list = document.getElementById("hist-list");
+  var meta = document.getElementById("hist-count");
+  try {
+    var r = await fetch("https://api.github.com/repos/leocintra01/clipping/contents/",
+      {headers:{"Accept":"application/vnd.github+json"}});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    var entries = await r.json();
+    var pat = /^clipping-(\d{4})-(\d{2})-(\d{2})(?:-(\d{2})(\d{2}))?\.html$/;
+    var items = [];
+    for (var i=0;i<entries.length;i++) {
+      var m = pat.exec(entries[i].name);
+      if (!m) continue;
+      items.push({
+        date: m[1]+"-"+m[2]+"-"+m[3],
+        hh: m[4] || "ZZ", mm: m[5] || "ZZ",
+        timeLabel: m[4] ? (m[4]+":"+m[5]) : "Fechamento do dia",
+        fname: entries[i].name,
+      });
+    }
+    // Sort: data desc, hora desc. "Fechamento" (ZZ:ZZ) vai pro topo do dia.
+    items.sort(function(a,b){
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      if (a.hh !== b.hh) return a.hh < b.hh ? 1 : -1;
+      return a.mm < b.mm ? 1 : -1;
+    });
+    // Group by date preservando ordem
+    var byDate = {}, order = [];
+    for (var k=0;k<items.length;k++) {
+      var d = items[k].date;
+      if (!(d in byDate)) { byDate[d] = []; order.push(d); }
+      byDate[d].push(items[k]);
+    }
+    var current = _histCurrentFilename();
+    var html = "";
+    for (var di=0;di<order.length;di++) {
+      var dt = order[di];
+      var parts = dt.split("-");
+      var dObj = new Date(Date.UTC(+parts[0], +parts[1]-1, +parts[2]));
+      var wd = _HIST_WEEKDAYS[dObj.getUTCDay()];
+      var versions = byDate[dt];
+      html += '<li class="date-row">'
+            + '<span class="date">' + dt + '</span>'
+            + '<span class="label">' + wd + '</span>'
+            // "edição" + "ões" dava "ediçãoões". O plural de edição e'
+            // edições: troca a palavra inteira, nao concatena sufixo.
+            + '<span class="count">' + versions.length + ' '
+            + (versions.length === 1 ? 'edição' : 'edições') + '</span></li>';
+      for (var vi=0;vi<versions.length;vi++) {
+        var v = versions[vi];
+        var isCur = v.fname === current;
+        html += '<li class="version-row' + (isCur ? " current" : "") + '">'
+              + (isCur
+                  ? '<a><span class="time">' + v.timeLabel + '</span>'
+                    + '<span class="arrow"></span></a>'
+                  : '<a href="' + v.fname + '">'
+                    + '<span class="time">' + v.timeLabel + '</span>'
+                    + '<span class="arrow">→</span></a>')
+              + '</li>';
+      }
+    }
+    list.innerHTML = html || '<li class="hist-empty">Nenhuma edição encontrada.</li>';
+    meta.textContent = items.length + " edições · " + order.length + " dias";
+    _histLoaded = true;
+  } catch(e) {
+    list.innerHTML = '<li class="hist-error">Erro ao carregar histórico: '
+                   + (e.message || e) + '</li>';
+  }
+}
+
+// ===== Render Last News (lista simples por relevancia, rolling 24h) =====
+// Dataset RAW_LN ja vem ordenado por score desc do pipeline.
+function renderLastNews(){
+  var listBR = document.getElementById("ln-list-brazil");
+  var listGL = document.getElementById("ln-list-global");
+  function montar(container, items){
+    container.innerHTML = "";
+    if (!items.length) {
+      container.innerHTML = '<div class="empty-state">Sem noticias nas ultimas 24h.</div>';
+      return;
+    }
+    for (var i=0;i<items.length;i++) {
+      var title = items[i][0], url = items[i][1];
+      var when = items[i][2] || "";  // hora opcional ("HH:MM" / "ontem HH:MM" / "")
+      var card = document.createElement("div"); card.className = "ln-item";
+      var t = document.createElement("div"); t.className = "ln-title";
+      var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = title; t.appendChild(a); card.appendChild(t);
+      var s = document.createElement("div"); s.className = "ln-source";
+      var src = getSource(url);
+      // Sem hora = a resolucao de data nao teve confianca suficiente. Omitir
+    // silenciosamente fazia parecer bug; dizer o que houve e a mesma regra
+    // do banner de fontes com erro, aplicada ao item.
+    if (when) { s.textContent = src + "  ·  " + when; }
+    else { s.textContent = src + "  ·  "; var w=document.createElement("span");
+           w.className="sem-data"; w.textContent="data nao confirmada"; s.appendChild(w); }
+      card.appendChild(s);
+      container.appendChild(card);
+    }
+  }
+  montar(listBR, RAW_LN.brazil);
+  montar(listGL, RAW_LN.global);
+}
+
+// ===== Last update timestamp (extrai do rodape diagnostico do clipping) =====
+// Popula em ambas as abas (Last News + Clipping) — mesmo timestamp pois
+// um run gera as duas projecoes simultaneamente.
+// IMPORTANTE: usar textContent (nao innerText). O "Gerado: ..." fica dentro
+// de um <details> fechado por default, e innerText ignora conteudo oculto
+// — caia no fallback, que retornava UTC (3h a frente de BRT).
+function setLastUpdate(){
+  var diag = document.body.textContent.match(/Gerado:\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}(?::\d{2})?)/);
+  // Fallback (caso o "Gerado:" suma do template): hora local BRT em formato
+  // YYYY-MM-DD HH:MM, nao UTC. Usar sv-SE locale + timeZone explicito por
+  // robustez (Date.toLocaleString sem locale varia por browser).
+  var nowBRT = new Date().toLocaleString("sv-SE", {timeZone: "America/Sao_Paulo"}).slice(0,16);
+  var ts = diag ? diag[1] : nowBRT;
+  var ids = ["ln-last-update", "cl-last-update"];
+  for (var i=0;i<ids.length;i++) {
+    var el = document.getElementById(ids[i]);
+    if (el) el.textContent = ts;
+  }
+}
+
+// Alias retrocompat (caso algum onclick antigo ainda chame)
+function switchTab(name){ switchClipping(name); }
+
+init(); renderAll(); renderLastNews();
+// IMPORTANTE: setLastUpdate roda apos DOMContentLoaded. O <details> com
+// "Gerado: ..." vem DEPOIS desta tag <script> no HTML; como o script bloqueia
+// o parsing, document.body.textContent ainda nao inclui o diagnostico aqui.
+// Sem o defer, o regex falha e cai no fallback (hora atual em BRT — exatamente
+// o sintoma que o usuario reportou em 2026-05-19).
+// As duas leem o "Gerado:" do proprio documento, que vem DEPOIS desta tag
+// <script>; por isso as duas esperam o DOM. Sem isso o regex falha e cada uma
+// cai no seu fallback — hora de quem abre, data de quem abre.
+function aposDom(){ setLastUpdate(); setDataEdicao(); }
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", aposDom);
+} else {
+  aposDom();
+}
+</script>
+
+<details style="max-width:880px;margin:32px auto;padding:0 16px;font-family:Inter,system-ui,-apple-system,sans-serif;color:#3a3630;">
+<summary style="cursor:pointer;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#5f5a52;padding:12px 0;border-top:1px solid #ddd7cc;">Diagnostico do run (clica pra abrir)</summary>
+<div style="background:#fff;border:1px solid #ddd7cc;border-radius:10px;padding:16px;margin-top:8px;overflow-x:auto;">
+
+<div style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:#5f5a52;margin-bottom:10px;">
+Pipeline v5.0 pipeline:a9240c4 | Janela: 2026-11-27 09:30:00 -> 2026-11-30 20:00:42 | Gerado: 2026-11-30 20:02:01
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
+<div>
+<div style="font-family:Inter,system-ui,-apple-system,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#5f5a52;margin-bottom:6px;">Fontes</div>
+<div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;"> 32 finais |  599 brutos | TMT-Cobertura</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  5 finais |  348 brutos | TMT-Global</div><div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">  0 finais |  100 brutos | Bloomberg Linea Startups (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;"> 17 finais |  100 brutos | TeleSintese (direto)</div><div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">  0 finais |  100 brutos | Bloomberg Linea Negocios (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  3 finais |   50 brutos | Tecnoblog (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  2 finais |   50 brutos | Light Reading (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  1 finais |   32 brutos | Business Times SG (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  2 finais |   30 brutos | TELETIME (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  3 finais |   30 brutos | TI Inside (direto)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">  0 finais |   30 brutos | TELA VIVA (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  6 finais |   30 brutos | CNBC Tech (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  2 finais |   25 brutos | FT Technology (direto)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">  0 finais |   20 brutos | DCD Brasil (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  4 finais |   20 brutos | Mobile Time (direto)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">  0 finais |   20 brutos | Estadao Negocios (direto)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">  0 finais |   20 brutos | TechCrunch (direto)</div><div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">  0 finais |   15 brutos | Brazil Journal (direto)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">  0 finais |   10 brutos | InfoMoney (direto)</div><div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">  0 finais |   10 brutos | NeoFeed (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  2 finais |   10 brutos | Convergencia Digital (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  2 finais |   10 brutos | E-commerce Brasil (Chrome)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">  0 finais |    9 brutos | NuCel (MVNO do Nubank)</div><div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">  0 finais |    8 brutos | Valor Tecnologia (Chrome)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  1 finais |    8 brutos | Valor Telecom (Chrome)</div>
+</div>
+<div>
+<div style="font-family:Inter,system-ui,-apple-system,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#5f5a52;margin-bottom:6px;">Quotas por bucket</div>
+<div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">BR Off: 3/10 (threshold score >= 8, candidatos pre-quota: 3)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">GL Off: 5/6 (threshold score >= 7, candidatos pre-quota: 35)</div><div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">BR Oth: 48/100 (threshold score >= 5, candidatos pre-quota: 84)</div><div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">GL Oth: 36/100 (threshold score >= 7, candidatos pre-quota: 64)</div>
+<div style="font-family:monospace;font-size:11px;color:#767676;padding:8px 0 0 0;border-top:1px solid #eee;margin-top:8px;">
+Funil: 1684 brutos -> 1547 dedup -> 985 pos-desc -> 598 pos-janela -> 208 pos-regra -> 93 finais
+</div>
+</div>
+</div>
+</div>
+</details>
+
+</body>
+</html>
