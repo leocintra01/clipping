@@ -7,14 +7,14 @@
 <!-- Preenchido pelo gerar_clipping com a data e a contagem reais da edicao.
      Sem isso, colar o link no WhatsApp mostrava so' a URL crua: quem recebe
      nao sabia de que dia era nem quantas materias tinha antes de abrir. -->
-<meta name="description" content="Clipping TMT de 01/12/2026 — 101 noticias de telecom, midia e tecnologia selecionadas para o Itau BBA.">
+<meta name="description" content="Clipping TMT de 02/12/2026 — 72 noticias de telecom, midia e tecnologia selecionadas para o Itau BBA.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="IBBA - TMT Daily News · 01/12/2026">
-<meta property="og:description" content="Clipping TMT de 01/12/2026 — 101 noticias de telecom, midia e tecnologia selecionadas para o Itau BBA.">
+<meta property="og:title" content="IBBA - TMT Daily News · 02/12/2026">
+<meta property="og:description" content="Clipping TMT de 02/12/2026 — 72 noticias de telecom, midia e tecnologia selecionadas para o Itau BBA.">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="IBBA - TMT Daily News · 01/12/2026">
-<meta name="twitter:description" content="Clipping TMT de 01/12/2026 — 101 noticias de telecom, midia e tecnologia selecionadas para o Itau BBA.">
+<meta name="twitter:title" content="IBBA - TMT Daily News · 02/12/2026">
+<meta name="twitter:description" content="Clipping TMT de 02/12/2026 — 72 noticias de telecom, midia e tecnologia selecionadas para o Itau BBA.">
 <meta name="theme-color" content="#fbfaf7">
 <!-- preconnect: o css2 do Google Fonts so' diz de onde baixar a fonte;
      o arquivo vem de fonts.gstatic.com, outro host. Sem preconnect o
@@ -469,21 +469,16 @@
 // Top 3 do dia (tag editorial + score). Vinha sendo calculado no
 // resumo-*.json e descartado; agora chega na tela.
 var RAW_TOP3 = [
-  ["Brisanet e Unifique divergem sobre proposta para limites de espectro","https://teletime.com.br/30/11/2026/brisanet-unifique-limites-espectro/","must-read","BR Off"],
-      ["Anatel coloca em votação compra da Amazônia 5G pela Unifique","https://telesintese.com.br/anatel-coloca-em-votacao-compra-da-amazonia-5g-pela-unifique/","must-read","BR Off"],
-      ["Claro tem 70% de adesão em oferta para fechar capital da Desktop","https://teletime.com.br/30/11/2026/desktop-acoes-opa-claro/","must-read","BR Off"]
+  ["Musk's push to acquire Starlink Mobile spectrum faces opposition from Ukrainian-Americans","https://www.cnbc.com/2026/12/01/musk-push-to-buy-starlink-spectrum-in-us-opposed-by-ukrainian-americans.html","must-read","GL Off"],
+      ["V.tal compra AP WIP Tower Brasil e incorpora 64 sites de cobertura móvel","https://telesintese.com.br/v-tal-compra-ap-wip-tower-brasil-e-incorpora-64-sites-de-cobertura-movel/","must-read","BR Off"],
+      ["Claro, Ericsson e Inatel testam controle de robô via 5G com Open Gateway","https://telesintese.com.br/claro-ericsson-e-inatel-testam-controle-de-robo-via-5g-com-open-gateway/","must-read","BR Off"]
 ];
 // Itens agrupados pelas empresas de cobertura, ordenados por volume.
 var RAW_EMPRESAS = [
-  ["Starlink",[["Alemanha admite extradição de suspeitos de sabotar rede da Starlink","https://telesintese.com.br/alemanha-admite-extradicao-de-suspeitos-de-sabotar-rede-da-starlink/","must-read"],["Musk's SpaceX denies Post report Iran used Starlink against U.S. forces, demands retraction","https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html","company-specific"],["Irã sugere uso da Starlink para identificar alvos dos EUA e contraria SpaceX","https://timesbrasil.com.br/brasil/ira-uso-starlink-operacoes-militares-eua/","company-specific"],["Starlink ganha rival no Brasil com internet que funciona até na estrada","https://canaltech.com.br/telecom/starlink-ganha-rival-no-brasil-com-internet-que-funciona-ate-na-estrada/","company-specific"]]],
-      ["Vivo",[["Vivo começa a liberar chamadas de voz diretamente pela rede 5G","https://telesintese.com.br/vivo-comeca-a-liberar-chamadas-de-voz-diretamente-pela-rede-5g/","must-read"],["Big Bets e Vivo investem na Khal, que automatiza call centers com AI","https://braziljournal.com/big-bets-e-vivo-investem-na-khal-que-automatiza-call-centers-com-ai","must-read"]]],
-      ["TIM",[["Fato relevante TIM: incorporação da I-Systems e o efeito no acionista","https://www.ativovirtual.com.br/avnews/artigos/fato-relevante-tim-incorporacao-da-i-systems-e-o-efeito-no-acionista","company-specific"],["Promotora assediada por gerente da TIM receberá indenização de R$ 50 mil","https://www.correio24horas.com.br/brasil/promotora-assediada-por-gerente-da-tim-recebera-indenizacao-de-r-50-mil-1126","company-specific"]]],
-      ["Claro",[["Claro tem 70% de adesão em oferta para fechar capital da Desktop","https://teletime.com.br/30/11/2026/desktop-acoes-opa-claro/","must-read"],["Inatel, Claro e Ericsson usam 5G para controlar robô a 200 km de distância","https://teletime.com.br/01/12/2026/inatel-claro-e-ericsson-usam-5g-para-controlar-robo-a-200-km-de-distancia/","must-read"]]],
-      ["Unifique",[["Brisanet e Unifique divergem sobre proposta para limites de espectro","https://teletime.com.br/30/11/2026/brisanet-unifique-limites-espectro/","must-read"],["Anatel coloca em votação compra da Amazônia 5G pela Unifique","https://telesintese.com.br/anatel-coloca-em-votacao-compra-da-amazonia-5g-pela-unifique/","must-read"]]],
-      ["TOTVS",[["Marketplaces da TOTVS crescem 34% em pedidos na Black Friday","https://www.spacemoney.com.br/economia/marketplaces-totvs-black-friday-34-pedidos/","company-specific"],["Grupo Zocar Rio Locações adota soluções da TOTVS para integrar a gestão","https://g1.globo.com/mg/sul-de-minas/especial-publicitario/totvs/noticia/2026/12/01/grupo-zocar-rio-locacoes-adota-solucoes-da-totvs-para-integrar-a-gestao.ghtml","company-specific"]]],
-      ["Brisanet",[["Brisanet e Unifique divergem sobre proposta para limites de espectro","https://teletime.com.br/30/11/2026/brisanet-unifique-limites-espectro/","must-read"]]],
-      ["Desktop",[["Claro tem 70% de adesão em oferta para fechar capital da Desktop","https://teletime.com.br/30/11/2026/desktop-acoes-opa-claro/","must-read"]]],
-      ["VTEX",[["VTEX impulsiona integradores com portal SI e ferramentas de IA","https://itforum.com.br/vtex-impulsiona-integradores-ia/","company-specific"]]],
+  ["TOTVS",[["Liderança na era da IA: MBA exclusivo reúne 38 diretores da TOTVS","https://exame.com/carreira/lideranca-na-era-da-ia-mba-exclusivo-reune-38-diretores-da-totvs/","company-specific"],["Grupo Zocar Rio Locações adota soluções da TOTVS para integrar a gestão","https://g1.globo.com/mg/sul-de-minas/especial-publicitario/totvs/noticia/2026/12/01/grupo-zocar-rio-locacoes-adota-solucoes-da-totvs-para-integrar-a-gestao.ghtml","company-specific"]]],
+      ["Starlink",[["Musk's push to acquire Starlink Mobile spectrum faces opposition from Ukrainian-Americans","https://www.cnbc.com/2026/12/01/musk-push-to-buy-starlink-spectrum-in-us-opposed-by-ukrainian-americans.html","must-read"],["Starlink ganha rival no Brasil com internet que funciona até na estrada","https://canaltech.com.br/telecom/starlink-ganha-rival-no-brasil-com-internet-que-funciona-ate-na-estrada/","company-specific"]]],
+      ["TIM",[["TIM quer avançar de telecom para empresa de dados e IA - Times Brasil | CNBC","https://timesbrasil.com.br/empresas-e-negocios/entrelinhas-de-mercado-tim-quer-avancar-de-telecom-para-empresa-de-dados-e-inteligencia-artificial-diz-vice-presidente-de-b2b-fabio-costa/","company-specific"]]],
+      ["Claro",[["Claro, Ericsson e Inatel testam controle de robô via 5G com Open Gateway","https://telesintese.com.br/claro-ericsson-e-inatel-testam-controle-de-robo-via-5g-com-open-gateway/","must-read"]]],
       ["V.tal",[["V.tal compra AP WIP Tower Brasil e incorpora 64 sites de cobertura móvel","https://telesintese.com.br/v-tal-compra-ap-wip-tower-brasil-e-incorpora-64-sites-de-cobertura-movel/","must-read"]]]
 ];
 var TAG_LABEL = {"must-read":"Must-read","company-specific":"Empresa",
@@ -492,115 +487,86 @@ var TAG_LABEL = {"must-read":"Must-read","company-specific":"Empresa",
 var RAW = {
   brazil: {
     official: [
-      ["V.tal compra AP WIP Tower Brasil e incorpora 64 sites de cobertura móvel","https://telesintese.com.br/v-tal-compra-ap-wip-tower-brasil-e-incorpora-64-sites-de-cobertura-movel/","must-read",0,"dplnews.com",0],
-      ["Inatel, Claro e Ericsson usam 5G para controlar robô a 200 km de distância","https://teletime.com.br/01/12/2026/inatel-claro-e-ericsson-usam-5g-para-controlar-robo-a-200-km-de-distancia/","must-read",0,"telesintese.com.br, convergenciadigital.com.br",0],
-      ["Brisanet e Unifique divergem sobre proposta para limites de espectro","https://teletime.com.br/30/11/2026/brisanet-unifique-limites-espectro/","must-read",1,"",0],
-      ["Claro tem 70% de adesão em oferta para fechar capital da Desktop","https://teletime.com.br/30/11/2026/desktop-acoes-opa-claro/","must-read",1,"telesintese.com.br, NeoFeed, timesbrasil.com.br",0],
-      ["Anatel coloca em votação compra da Amazônia 5G pela Unifique","https://telesintese.com.br/anatel-coloca-em-votacao-compra-da-amazonia-5g-pela-unifique/","must-read",1,"",0],
-      ["Vivo começa a liberar chamadas de voz diretamente pela rede 5G","https://telesintese.com.br/vivo-comeca-a-liberar-chamadas-de-voz-diretamente-pela-rede-5g/","must-read",1,"tiinside.com.br, Mobile Time, TELETIME",0],
-      ["Big Bets e Vivo investem na Khal, que automatiza call centers com AI","https://braziljournal.com/big-bets-e-vivo-investem-na-khal-que-automatiza-call-centers-com-ai","must-read",1,"",0],
-      ["Alemanha admite extradição de suspeitos de sabotar rede da Starlink","https://telesintese.com.br/alemanha-admite-extradicao-de-suspeitos-de-sabotar-rede-da-starlink/","must-read",1,"",0]
+      ["Claro, Ericsson e Inatel testam controle de robô via 5G com Open Gateway","https://telesintese.com.br/claro-ericsson-e-inatel-testam-controle-de-robo-via-5g-com-open-gateway/","must-read",0,"convergenciadigital.com.br, TELETIME",0],
+      ["Liderança na era da IA: MBA exclusivo reúne 38 diretores da TOTVS","https://exame.com/carreira/lideranca-na-era-da-ia-mba-exclusivo-reune-38-diretores-da-totvs/","company-specific",0,"",0],
+      ["V.tal compra AP WIP Tower Brasil e incorpora 64 sites de cobertura móvel","https://telesintese.com.br/v-tal-compra-ap-wip-tower-brasil-e-incorpora-64-sites-de-cobertura-movel/","must-read",1,"",0]
     ],
     others: [
-      ["Anatel aprova prorrogação de acordo com Fazenda para bloqueio de bets","https://teletime.com.br/01/12/2026/anatel-fazenda-bets/","sector-regulatory",0,"",0],
-      ["Setor digital indica risco de descumprimento generalizado da reforma tributária","https://teletime.com.br/01/12/2026/reforma-tributaria-setor-digital/","sector-regulatory",0,"",0],
-      ["Entidades de tecnologia cobram prazo de 180 dias para adequação à Reforma Tributária","https://telesintese.com.br/entidades-de-tecnologia-cobram-prazo-de-180-dias-para-adequacao-a-reforma-tributaria/","sector-regulatory",0,"",0],
-      ["Setor digital pede adiamento da Reforma Tributária por 180 dias","https://convergenciadigital.com.br/governo/setor-digital-pede-adiamento-da-reforma-tributaria-por-180-dias/","sector-regulatory",0,"",0],
-      ["5G chega a 30,9% dos 5.570 municípios brasileiros","https://convergenciadigital.com.br/internet/5g-chega-a-309-dos-5-570-municipios-brasileiros/","sector-regulatory",0,"",0],
-      ["Algar conclui venda da operação de Internet das Coisas à Arqia","https://teletime.com.br/01/12/2026/algar-conclui-venda-iot-arqia/","competitor-read-through",0,"telesintese.com.br, convergenciadigital.com.br",0],
-      ["Amazon apresenta novo modelo de IA aberto e chip mais rápido","https://valor.globo.com/empresas/noticia/2026/12/01/amazon-apresenta-novo-modelo-de-ia-aberto-e-chip-mais-rpido.ghtml","competitor-read-through",0,"exame.com, timesbrasil.com.br",0],
-      ["Shopee bate recorde de vendas em lives na Black Friday","https://www.ecommercebrasil.com.br/noticias/shopee-black-friday-recorde-lives-videos","competitor-read-through",0,"timesbrasil.com.br",0],
-      ["Amazon aposta US$ 100 milhões para usar IA na busca por novos materiais","https://www.infomoney.com.br/business/amazon-aposta-us-100-milhoes-para-usar-ia-na-busca-por-novos-materiais/","competitor-read-through",0,"",0],
-      ["TIP Brasil investe R$ 1,5 milhão em MVNO da Ponte Preta","https://telesintese.com.br/tip-brasil-investe-r-15-milhao-em-mvno-da-ponte-preta/","broad-tech",0,"",0],
-      ["IA torna transceivers estratégicos para os data centers","https://telesintese.com.br/ia-torna-transceivers-estrategicos-para-os-data-centers/","broad-tech",0,"",0],
-      ["TIP Brasil lança serviço de telefonia móvel em parceria com a Ponte Preta","https://teletime.com.br/01/12/2026/tip-brasil-ponte-preta/","broad-tech",0,"",0],
-      ["Número de transações no e-commerce crescerá quase 60% até 2031, diz Juniper Research","https://www.mobiletime.com.br/noticias/01/12/2026/e-commerce-transacoes/","broad-tech",0,"",0],
-      ["Marketplaces da TOTVS crescem 34% em pedidos na Black Friday","https://www.spacemoney.com.br/economia/marketplaces-totvs-black-friday-34-pedidos/","company-specific",1,"ecommercebrasil.com.br",0],
-      ["VTEX impulsiona integradores com portal SI e ferramentas de IA","https://itforum.com.br/vtex-impulsiona-integradores-ia/","company-specific",1,"",0],
-      ["Fato relevante TIM: incorporação da I-Systems e o efeito no acionista","https://www.ativovirtual.com.br/avnews/artigos/fato-relevante-tim-incorporacao-da-i-systems-e-o-efeito-no-acionista","company-specific",1,"visnoinvest.com.br",0],
-      ["Irã sugere uso da Starlink para identificar alvos dos EUA e contraria SpaceX","https://timesbrasil.com.br/brasil/ira-uso-starlink-operacoes-militares-eua/","company-specific",1,"",0],
+      ["TIM quer avançar de telecom para empresa de dados e IA - Times Brasil | CNBC","https://timesbrasil.com.br/empresas-e-negocios/entrelinhas-de-mercado-tim-quer-avancar-de-telecom-para-empresa-de-dados-e-inteligencia-artificial-diz-vice-presidente-de-b2b-fabio-costa/","company-specific",0,"",0],
+      ["Empresas cobram cronograma de definições técnicas para implementar Reforma Tributária","https://tiinside.com.br/01/12/2026/empresas-cobram-cronograma-de-definicoes-tecnicas-para-implementar-reforma-tributaria/","sector-regulatory",0,"",0],
+      ["Algar conclui venda de operação de IoT à Arqia e recebe R$ 720 milhões","https://telesintese.com.br/algar-conclui-venda-de-operacao-de-iot-a-arqia-e-recebe-r-720-milhoes/","competitor-read-through",0,"convergenciadigital.com.br, TELETIME",0],
+      ["Amazon lança Ergo, um novo modelo de IA aberto para tarefas complexas e automatizadas","https://www.estadao.com.br/tecmundo/inteligencia-artificial/amazon-lanca-ergo-um-novo-modelo-de-ia-aberto-para-tarefas-complexas-e-automatizadas/","competitor-read-through",0,"exame.com, timesbrasil.com.br, valor.globo.com",0],
+      ["Do Playstation 5 ao ketchup: quais os produtos mais vendidos na maior Black Friday da Amazon","https://exame.com/negocios/do-playstation-5-ao-ketchup-quais-os-produtos-mais-vendidos-na-maior-black-friday-da-amazon/","competitor-read-through",0,"",0],
+      ["Descubra quais categorias mais venderam na Black Friday da Shopee","https://timesbrasil.com.br/empresas-e-negocios/descubra-quais-categorias-mais-venderam-na-black-friday-da-shopee/","competitor-read-through",0,"ecommercebrasil.com.br",0],
+      ["Mercado Livre: conheça a história do gigante do e-commerce","https://www.estadao.com.br/tecmundo/big-techs/a-historia-do-mercado-livre-e-sua-expansao-pela-america-latina/","broad-tech",0,"",0],
+      ["AGU inaugura data center após investir R$ 176 milhões em modernização","https://telesintese.com.br/agu-inaugura-data-center-apos-investir-r-176-milhoes-em-modernizacao/","broad-tech",0,"",0],
+      ["Natura e Avon crescem 74% no TikTok Shop e transformam compra em conversa","https://www.ecommercebrasil.com.br/noticias/natura-e-avon-crescem-74-no-tiktok-shop-e-transformam-compra-em-conversa","broad-tech",0,"",0],
+      ["Mercado de IA em telecom cresce mais de 30% ao ano","https://convergenciadigital.com.br/inovacao/mercado-de-ia-em-telecom-cresce-mais-de-30-ao-ano/","broad-tech",0,"",0],
+      ["Banco do Brasil reforça proteção em chamadas com Google","https://www.mobiletime.com.br/noticias/01/12/2026/banco-do-brasil-e-google/","broad-tech",0,"",0],
+      ["HP lançará notebooks com IA embarcada no Brasil","https://www.mobiletime.com.br/noticias/01/12/2026/hp-ia-nos-notebooks-br/","broad-tech",0,"",0],
+      ["Na corrida da cibersegurança, reagir já não é mais suficiente","https://tiinside.com.br/01/12/2026/na-corrida-da-ciberseguranca-reagir-ja-nao-e-mais-suficiente/","broad-tech",0,"",0],
+      ["Executivo da Expedia é eleito presidente da camara-e.net","https://telesintese.com.br/executivo-da-expedia-e-eleito-presidente-da-camara-e-net/","broad-tech",0,"",0],
       ["Starlink ganha rival no Brasil com internet que funciona até na estrada","https://canaltech.com.br/telecom/starlink-ganha-rival-no-brasil-com-internet-que-funciona-ate-na-estrada/","company-specific",1,"",0],
-      ["Grupo Zocar Rio Locações adota soluções da TOTVS para integrar a gestão","https://g1.globo.com/mg/sul-de-minas/especial-publicitario/totvs/noticia/2026/12/01/grupo-zocar-rio-locacoes-adota-solucoes-da-totvs-para-integrar-a-gestao.ghtml","company-specific",1,"exame.com, portal.saladanoticia.com.br",0],
-      ["Promotora assediada por gerente da TIM receberá indenização de R$ 50 mil","https://www.correio24horas.com.br/brasil/promotora-assediada-por-gerente-da-tim-recebera-indenizacao-de-r-50-mil-1126","company-specific",1,"",0],
-      ["Teles nacionais rejeitam proposta de mudança nos limites de espectro","https://teletime.com.br/30/11/2026/teles-limites-de-espectro/","sector-regulatory",1,"",0],
+      ["Grupo Zocar Rio Locações adota soluções da TOTVS para integrar a gestão","https://g1.globo.com/mg/sul-de-minas/especial-publicitario/totvs/noticia/2026/12/01/grupo-zocar-rio-locacoes-adota-solucoes-da-totvs-para-integrar-a-gestao.ghtml","company-specific",1,"",0],
+      ["Anatel aprova prorrogação de acordo com Fazenda para bloqueio de bets","https://teletime.com.br/01/12/2026/anatel-fazenda-bets/","sector-regulatory",1,"",0],
       ["GSMA: limites de espectro devem considerar futuro leilão de 6 GHz","https://teletime.com.br/01/12/2026/gsma-limites-de-espectro-6-ghz/","sector-regulatory",1,"",0],
-      ["Zero rating supera 90% de efetividade no segundo turno das eleições","https://teletime.com.br/30/11/2026/operadoras-zero-rating-segundo-turno/","sector-regulatory",1,"",0],
+      ["Setor digital indica risco de descumprimento generalizado da reforma tributária","https://teletime.com.br/01/12/2026/reforma-tributaria-setor-digital/","sector-regulatory",1,"",0],
       ["TelComp defende uso por município como critério para limites de espectro","https://teletime.com.br/01/12/2026/telcomp-limites-espectro/","sector-regulatory",1,"",0],
-      ["Ao STF, Anatel defende franquias e refuta navegação livre ilimitada","https://teletime.com.br/30/11/2026/anatel-zero-rating-navegacao-ilimitada/","sector-regulatory",1,"",0],
+      ["Entidades de tecnologia cobram prazo de 180 dias para adequação à Reforma Tributária","https://telesintese.com.br/entidades-de-tecnologia-cobram-prazo-de-180-dias-para-adequacao-a-reforma-tributaria/","sector-regulatory",1,"",0],
+      ["Setor digital pede adiamento da Reforma Tributária por 180 dias","https://convergenciadigital.com.br/governo/setor-digital-pede-adiamento-da-reforma-tributaria-por-180-dias/","sector-regulatory",1,"",0],
       ["REFORMA TRIBUTÁRIA NA PRÁTICA","https://cursos.valor.globo.com/reformatributariaead","sector-regulatory",1,"",0],
       ["Funttel amplia para R$ 426 milhões recursos destinados à Finep e ao BNDES","https://telesintese.com.br/funttel-amplia-para-r-426-milhoes-recursos-destinados-a-finep-e-ao-bndes/","sector-regulatory",1,"",0],
-      ["Reino Unido amplia espectro para Wi-Fi na faixa de 6 GHz","https://telesintese.com.br/reino-unido-amplia-espectro-para-wi-fi-na-faixa-de-6-ghz/","sector-regulatory",1,"",0],
-      ["Coreia do Sul revê regras para monetizar o 5G SA","https://telesintese.com.br/coreia-do-sul-reve-regras-para-monetizar-o-5g-sa/","sector-regulatory",1,"",0],
-      ["Anatel vota extensão até 2028 de acordo para bloquear bets ilegais","https://telesintese.com.br/anatel-vota-extensao-ate-2028-de-acordo-para-bloquear-bets-ilegais/","sector-regulatory",1,"",0],
-      ["Anatel dobra recursos para projeto de transformação digital com a UnB","https://telesintese.com.br/anatel-dobra-recursos-para-projeto-de-transformacao-digital-com-a-unb/","sector-regulatory",1,"",0],
-      ["América Latina fica atrás na conectividade diferenciada do 5G","https://telesintese.com.br/america-latina-fica-atras-na-conectividade-diferenciada-do-5g/","sector-regulatory",1,"",0],
-      ["5G deve superar 4G na América Latina dois anos depois do mercado mundial","https://telesintese.com.br/5g-deve-superar-4g-na-america-latina-dois-anos-depois-do-mercado-mundial/","sector-regulatory",1,"",0],
-      ["IA agêntica coloca a governança no centro da arquitetura tecnológica","https://tiinside.com.br/30/11/2026/ia-agentica-coloca-a-governanca-no-centro-da-arquitetura-tecnologica/","sector-regulatory",1,"",0],
-      ["Giga+ renuncia a outorgas de telefonia móvel e frequências de 2,5 GHz","https://telesintese.com.br/giga-renuncia-a-outorgas-de-telefonia-movel-e-frequencias-de-25-ghz/","sector-regulatory",1,"",0],
-      ["Às vésperas do 6G, o 5G ainda tem menos assinaturas que o 4G — mas a virada está próxima","https://exame.com/tecnologia/ia-internet-movel-5g-ericsson/","sector-regulatory",1,"",0],
-      ["32,8% das empresas ainda não estão plenamente adequadas à LGPD após oito anos da lei","https://tiinside.com.br/30/11/2026/328-das-empresas-ainda-nao-estao-plenamente-adequadas-a-lgpd-apos-oito-anos-da-lei/","sector-regulatory",1,"",0],
-      ["UIT aprova resolução para comunicações na Lua","https://telesintese.com.br/uit-aprova-resolucao-para-comunicacoes-na-lua/","sector-regulatory",1,"",0],
-      ["Amazon desafia Microsoft com plataformas rivais do Word, Excel e PowerPoint alimentadas por IA","https://timesbrasil.com.br/brasil/amazon-desafia-microsoft-com-plataformas-rivais-do-word-excel-e-powerpoint-alimentadas-por-ia/","competitor-read-through",1,"timesbrasil.com.br",0],
-      ["Cyber Monday: Galaxy Watch 9 LTE cai para quase metade do preço no Magalu","https://tecnoblog.net/achados/cyber-monday-galaxy-watch-9-lte-cai-para-quase-metade-do-preco-no-magalu/","competitor-read-through",1,"",0],
+      ["5G chega a 30,9% dos 5.570 municípios brasileiros","https://convergenciadigital.com.br/internet/5g-chega-a-309-dos-5-570-municipios-brasileiros/","sector-regulatory",1,"",0],
+      ["TIP Brasil investe R$ 1,5 milhão em MVNO da Ponte Preta","https://telesintese.com.br/tip-brasil-investe-r-15-milhao-em-mvno-da-ponte-preta/","broad-tech",1,"",0],
+      ["IA torna transceivers estratégicos para os data centers","https://telesintese.com.br/ia-torna-transceivers-estrategicos-para-os-data-centers/","broad-tech",1,"",0],
       ["Camex concede ex-tarifários para equipamentos de fibra óptica e IA","https://telesintese.com.br/camex-concede-ex-tarifarios-para-equipamentos-de-fibra-optica-e-ia/","broad-tech",1,"",0],
+      ["TIP Brasil lança serviço de telefonia móvel em parceria com a Ponte Preta","https://teletime.com.br/01/12/2026/tip-brasil-ponte-preta/","broad-tech",1,"",0],
       ["O e-commerce cresceu 3% na sexta da Black Friday de 2026. Sua loja pode ter ficado atrás da categoria","https://www.ecommercebrasil.com.br/artigos/o-e-commerce-cresceu-3-na-sexta-da-black-friday-de-2026-sua-loja-pode-ter-ficado-atras-da-categoria","broad-tech",1,"",0],
-      ["Natal supera Black Friday em interesse de busca e muda foco do varejo em dezembro","https://www.ecommercebrasil.com.br/noticias/natal-supera-black-friday-em-interesse-de-busca-e-muda-foco-do-varejo-em-dezembro","broad-tech",1,"",0],
-      ["Brasil desenvolve foguete para colocar satélites de até 40 kg em órbita","https://telesintese.com.br/brasil-desenvolve-foguete-para-colocar-satelites-de-ate-40-kg-em-orbita/","broad-tech",1,"",0],
-      ["MCTI reconhece chip para identificação veicular desenvolvido pela Ceitec","https://telesintese.com.br/mcti-reconhece-chip-para-identificacao-veicular-desenvolvido-pela-ceitec/","broad-tech",1,"",0],
-      ["Black Friday on-line decepciona na semana e vai melhor no mês","https://valor.globo.com/empresas/noticia/2026/11/30/black-friday-on-line-decepciona-na-semana-e-vai-melhor-no-mes.ghtml","broad-tech",1,"",0],
-      ["Vivo pagará R$ 200 milhões em juros sobre capital próprio em dezembro","https://telesintese.com.br/vivo-pagara-r-200-milhoes-em-juros-sobre-capital-proprio-em-dezembro/","broad-tech",1,"",0],
-      ["FCC avalia impor restrições a satélites estrangeiros","https://telesintese.com.br/fcc-avalia-impor-restricoes-a-satelites-estrangeiros/","broad-tech",1,"",0],
-      ["Empresas de cibersegurança ficam sobrecarregadas e recusam vítimas de ataques em meio a avanço de invasões com IA","https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/11/30/empresas-de-ciberseguranca-ficam-sobrecarregadas-e-recusam-vitimas-de-ataques-em-meio-a-avanco-de-invasoes-com-ia.ghtml","broad-tech",1,"",0],
-      ["CloudWalk e MP-SP assinam acordo para capacitar equipes do GAECO em IA segurança digital","https://tiinside.com.br/30/11/2026/cloudwalk-e-mp-sp-assinam-acordo-para-capacitar-equipes-do-gaeco-em-ia-seguranca-digital/","broad-tech",1,"",0]
+      ["Natal supera Black Friday em interesse de busca e muda foco do varejo em dezembro","https://www.ecommercebrasil.com.br/noticias/natal-supera-black-friday-em-interesse-de-busca-e-muda-foco-do-varejo-em-dezembro","broad-tech",1,"",0]
     ]
   },
   global: {
     official: [
-      ["Meta is testing whether AI agents can sell hardware","https://www.cnbc.com/2026/12/01/meta-muse-charm-ai-agent-hardware.html","sector-regulatory",0,"",0],
-      ["Amazon unveils new open-weight AI model, faster chip at annual conference","https://www.reuters.com/business/retail-consumer/amazon-unveils-new-open-weight-ai-model-faster-chip-annual-conference-2026-12-01/","competitor-read-through",0,"wsj.com, CNBC Tech, TechCrunch",0],
-      ["Microsoft Outlook outage could cost nearly $500 million in lost revenue, exec says","https://www.cnbc.com/2026/12/01/microsoft-outlook-outage-revenue-impact.html","broad-tech",0,"",0],
-      ["Musk's SpaceX denies Post report Iran used Starlink against U.S. forces, demands retraction","https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html","company-specific",1,"",0],
-      ["Amazon unveils AI-powered word processor, spreadsheet apps to challenge Microsoft","https://www.cnbc.com/2026/11/30/aws-quick-docs-sheets-slides-microsoft.html","competitor-read-through",1,"",0],
-      ["EXCLUSIVE: Megaspeed records reveal $13 billion in Nvidia deals with Alibaba unit, Inspur-linked supplier","https://www.reuters.com/world/china/megaspeed-records-reveal-13-billion-nvidia-deals-with-alibaba-unit-inspur-linked-2026-12-01/","broad-tech",1,"businesstimes.com.sg, reuters.com",0]
+      ["Musk's push to acquire Starlink Mobile spectrum faces opposition from Ukrainian-Americans","https://www.cnbc.com/2026/12/01/musk-push-to-buy-starlink-spectrum-in-us-opposed-by-ukrainian-americans.html","must-read",0,"",0],
+      ["Amazon taps AI startup Lila Sciences to find new materials in up to $100 million deal","https://www.reuters.com/business/amazon-taps-ai-startup-lila-sciences-find-new-materials-100-million-deal-2026-12-01/","competitor-read-through",0,"",0],
+      ["Amazon to Deploy Faster AI Chip That Competes With Cerebras","https://www.bloomberg.com/news/articles/2026-12-01/amazon-to-deploy-faster-ai-chip-that-competes-with-cerebras","competitor-read-through",0,"",0],
+      ["Google Sued by Parents Trying to Keep AI Out of Schools","https://www.bloomberg.com/news/articles/2026-12-01/google-sued-by-parents-trying-to-keep-ai-out-of-schools","broad-tech",0,"",0],
+      ["Meta is testing whether AI agents can sell hardware","https://www.cnbc.com/2026/12/01/meta-muse-charm-ai-agent-hardware.html","sector-regulatory",1,"",0],
+      ["Microsoft Outlook outage could cost nearly $500 million in lost revenue, exec says","https://www.cnbc.com/2026/12/01/microsoft-outlook-outage-revenue-impact.html","broad-tech",1,"",0]
     ],
     others: [
-      ["Nokia e Nvidia testam aplicações de AI-RAN na rede 5G da T-Mobile","https://teletime.com.br/01/12/2026/nokia-nvidia-ia-ran/","sector-regulatory",0,"",0],
-      ["Salesforce (CRM) Could Be 34% Undervalued As Earnings Near","https://finance.yahoo.com/markets/stocks/articles/salesforce-crm-could-34-undervalued-180812827.html","competitor-read-through",0,"theglobeandmail.com, seekingalpha.com",0],
-      ["Does Wipro Finance Deal Change The Bull Case For BP (LSE:BP.)?","https://finance.yahoo.com/markets/stocks/articles/does-wipro-finance-deal-change-200743524.html","competitor-read-through",0,"",0],
-      ["AWS lança Amazon Ergo e amplia oferta de chips próprios","https://telesintese.com.br/aws-lanca-amazon-ergo-e-amplia-oferta-de-chips-proprios/","competitor-read-through",0,"",0],
-      ["Accenture Collaborates With Murata to Optimize Manufacturing Processes With AI, Data","https://www.marketscreener.com/news/accenture-collaborates-with-murata-to-optimize-manufacturing-processes-with-ai-data-ce7851dfdf8bf02d","competitor-read-through",0,"",0],
-      ["Xepa da Black: Lenovo Idea Tab Pro baixa R$ 1 mil em até 12x na Amazon","https://tecnoblog.net/achados/xepa-da-black-lenovo-idea-tab-pro-baixa-r-1-mil-em-ate-12x-na-amazon/","competitor-read-through",0,"",0],
-      ["Nvidia e SpaceX anunciam parceria para data centers de IA no espaço","https://teletime.com.br/01/12/2026/nvidia-spacecex-data-center/","broad-tech",0,"convergenciadigital.com.br",0],
-      ["Cerebras stock soars 19% on Nvidia AI inference partnership","https://www.cnbc.com/2026/12/01/cerebras-stock-nvidia-partnership.html","broad-tech",0,"",0],
-      ["Walmart’s Core E-Commerce Breaks Even as CEO Bets on AI and Faster Delivery","https://finance.yahoo.com/technology/ai/articles/walmart-core-e-commerce-breaks-221213302.html","broad-tech",0,"",0],
-      ["SpaceX, CoreWeave tap structured deals as AI financing shifts beyond bonds","https://www.cnbc.com/2026/12/01/spacex-coreweave-ai-financing.html","broad-tech",0,"",0],
-      ["As supostas fragilidades na tecnologia de criptografia que a Anthropic diz ter descoberto - e o que isso diz sobre o futuro da segurança digital","https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/01/as-supostas-fragilidades-na-tecnologia-de-criptografia-que-a-anthropic-diz-ter-descoberto-e-o-que-isso-diz-sobre-o-futuro-da-seguranca-digital.ghtml","broad-tech",0,"",0],
-      ["Google espera fechar mais parcerias para vender seus chips TPU, diz executivo de infraestrutura","https://valor.globo.com/empresas/noticia/2026/12/01/google-espera-fechar-mais-parcerias-para-vender-seus-chips-tpu-diz-executivo-de-infraestrutura.ghtml","broad-tech",0,"",0],
-      ["Corrida pela IA deixa empresas com a conta alta e o retorno incerto","https://itforum.com.br/noticias/corrida-pela-ia-conta-alta-retorno-incerto/","broad-tech",0,"",0],
-      ["Banestes aposta em data center estatal para reforçar infraestrutura de TI","https://itforum.com.br/noticias/banestes-aposta-em-data-center-estatal/","broad-tech",0,"",0],
-      ["Empresas precisam se reinventar para extrair valor da IA em 2027, diz NTT Data","https://itforum.com.br/noticias/empresas-precisam-se-reinventar-ntt-data/","broad-tech",0,"",0],
-      ["FT: Crescem as dúvidas de investidores sobre quanto vale a OpenAI e suas necessidades de caixa","https://valor.globo.com/empresas/noticia/2026/12/01/ft-crescem-as-dvidas-de-investidores-sobre-quanto-vale-a-openai-e-suas-necessidades-de-caixa.ghtml","broad-tech",0,"",0],
-      ["OpenAI prevê queima de caixa de US$ 45 bilhões em 2026, diz site","https://valor.globo.com/empresas/noticia/2026/12/01/openai-prev-queima-de-caixa-de-us-45-bilhes-em-2026-diz-site.ghtml","broad-tech",0,"",0],
-      ["“Agentes são os novos superusuários”, diz CEO da AWS ao apresentar modelo próprio e controles de custo para IA","https://itforum.com.br/noticias/agentes-sao-os-novos-superusuarios-diz-ceo-da-aws/","broad-tech",0,"",0],
-      ["5 Must-See AI Stock Earnings Charts","https://ca.finance.yahoo.com/news/5-must-see-ai-stock-222000900.html","sector-regulatory",1,"",0],
-      ["Huawei has AI-RAN options that Ericsson and Nokia lack","https://www.lightreading.com/5g/huawei-has-ai-ran-options-that-ericsson-and-nokia-lack","sector-regulatory",1,"",0],
-      ["5G deve ultrapassar 4G globalmente em 2027, estima Ericsson","https://teletime.com.br/30/11/2026/5g-ericsson-2027/","sector-regulatory",1,"",0],
-      ["Accenture to Announce First-Quarter Fiscal 2027 Results","https://finance.yahoo.com/markets/stocks/articles/accenture-announce-first-quarter-fiscal-115900760.html","competitor-read-through",1,"",0],
-      ["Workday: AI Starts Generating Revenue But Growth Slows (Rating Downgrade)","https://seekingalpha.com/article/4973425-workday-stock-ai-starts-generating-revenue-but-growth-slows-rating-downgrade?source=google_editors_picks","competitor-read-through",1,"",0],
-      ["Volkswagen e Accenture criam joint-venture de IA para engenharia","https://www.mobiletime.com.br/noticias/30/11/2026/volkswagen-e-accenture-c/","competitor-read-through",1,"",0],
-      ["Top de linha: Galaxy S25 Ultra fica muito mais barato na Cyber Monday do AliExpress","https://tecnoblog.net/achados/top-de-linha-galaxy-s25-ultra-esta-mais-barato-na-cyber-monday-do-magalu/","competitor-read-through",1,"",0],
-      ["“Velocidade é uma decisão de negócio”: AWS aposta em agentes de IA para acelerar a América Latina","https://itforum.com.br/noticias/aws-aposta-em-agentes-de-ia-para-acelerar-latam/","broad-tech",1,"",0],
-      ["Anthropic apoia premiê britânico para criar regras globais para a IA","https://valor.globo.com/publicacoes/especiais/inteligencia-artificial/noticia/2026/11/30/anthropic-apoia-premie-britanico-para-criar-regras-globais-para-a-ia.ghtml","broad-tech",1,"",0],
-      ["Apple fecha acordos com veículos de imprensa para alimentar respostas da Siri com IA","https://itforum.com.br/noticias/apple-acordos-veiculos-de-imprensa-siri/","broad-tech",1,"Mobile Time",0],
-      ["Carrefour integra serviços ao Modo IA da Busca do Google","https://itforum.com.br/carrefour-ia-google-carrinho-compras/","broad-tech",1,"",0],
-      ["Asian chip suppliers are more than just one big AI trade","https://www.ft.com/content/e9f42273-94cd-42a0-a014-38db731aa9cc?syn-25a6b1a6=1","broad-tech",1,"",0],
-      ["Nscale’s Chinese AI deals face scrutiny amid new US chip controls","https://www.ft.com/content/29cbb76b-4482-4515-913b-3f0fb090f20f?syn-25a6b1a6=1","broad-tech",1,"",0],
-      ["Apple Alleges 481 Secrets Stolen by OpenAI Are ‘Tip’ of Iceberg","https://www.bloomberg.com/news/articles/2026-11-30/apple-alleges-481-secrets-stolen-by-openai-are-tip-of-iceberg","broad-tech",1,"",0],
-      ["SpaceX to use Bloom fuel cells for Texas AI data center, Bloomberg News reports","https://www.reuters.com/business/energy/spacex-use-bloom-fuel-cells-texas-ai-data-center-bloomberg-news-reports-2026-11-30/","broad-tech",1,"",0],
-      ["Cisco e AWS lançam solução de cibersegurança com IA agêntica","https://telesintese.com.br/cisco-e-aws-lancam-solucao-de-ciberseguranca-com-ia-agentica/","broad-tech",1,"",0],
-      ["Anthropic cria regra para impedir que sua IA se desenvolva muito rápido","https://g1.globo.com/tecnologia/noticia/2026/11/30/anthropic-impoe-espera-de-14-dias-para-evitar-que-ia-acelere-o-proprio-desenvolvimento.ghtml","broad-tech",1,"",0],
-      ["Xpeng says its own chip now powers every car it sells — and eyes sales to rival robot, EV makers","https://www.cnbc.com/2026/12/01/xpeng-turing-ai-chip-sales.html","broad-tech",1,"",0],
-      ["AI hacking is pushing up costs for companies, warns Bain Capital boss","https://www.ft.com/content/b7d51eaa-f297-4199-a68c-03ac1b1d112e?syn-25a6b1a6=1","broad-tech",1,"",0]
+      ["Ericsson was wrong about 5G traffic and AI is making things worse","https://www.lightreading.com/5g/ericsson-was-wrong-about-5g-traffic-and-ai-is-making-things-worse","sector-regulatory",0,"",0],
+      ["Salesforce Q3 2027 Earnings Preview (CRM:NYSE)","https://seekingalpha.com/news/4678114-salesforce-q3-2027-earnings-preview","competitor-read-through",0,"finance.yahoo.com",0],
+      ["EDB e Dedalus firmam parceria para América Latina com foco em migração de Oracle para PostgreSQL em setores regulados","https://tiinside.com.br/01/12/2026/edb-e-dedalus-firmam-parceria-para-america-latina-com-foco-em-migracao-de-oracle-para-postgresql-em-setores-regulados/","competitor-read-through",0,"",0],
+      ["Nvidia e SpaceX se unem por data centers de IA no espaço","https://convergenciadigital.com.br/inovacao/nvidia-e-spacex-se-unem-por-data-centers-de-ia-no-espaco/","broad-tech",0,"TELETIME",0],
+      ["Pais processam Google para tirar IA Gemini de ferramentas educacionais nos EUA","https://g1.globo.com/tecnologia/noticia/2026/12/02/pais-processam-google-para-tirar-ia-gemini-de-ferramentas-educacionais-nos-eua.ghtml","broad-tech",0,"",0],
+      ["OpenAI eyes SB Energy data center for 'Jalapeno' AI chips, The Information reports","https://www.reuters.com/business/media-telecom/openai-talks-put-its-jalapeo-ai-chips-sb-energy-data-center-information-reports-2026-12-02/","broad-tech",0,"reuters.com",0],
+      ["HP e Qualcomm apostam em AI PCs que não dependem da nuvem","https://telesintese.com.br/hp-e-qualcomm-apostam-em-ai-pcs-que-nao-dependem-da-nuvem/","broad-tech",0,"",0],
+      ["XP e Microsoft usam IA em programa para formar 2 mil assessores de investimentos","https://tiinside.com.br/01/12/2026/xp-e-microsoft-usam-ia-em-programa-para-formar-2-mil-assessores-de-investimentos/","broad-tech",0,"",0],
+      ["IA da Anthropic encontra falha em padrões de criptografia à prova de computadores quânticos","https://tiinside.com.br/01/12/2026/ia-da-anthropic-encontra-falha-em-padroes-de-criptografia-a-prova-de-computadores-quanticos/","broad-tech",0,"",0],
+      ["Selling AI chips did not constrain Google in AI race, infrastructure chief says","https://www.reuters.com/business/selling-ai-chips-did-not-constrain-google-ai-race-infrastructure-chief-says-2026-12-02/","broad-tech",0,"",0],
+      ["Ex-Anthropic Staffer Criticizes Company for Accelerating AI Race","https://www.bloomberg.com/news/articles/2026-12-01/ex-anthropic-staffer-criticizes-company-for-accelerating-ai-race","broad-tech",0,"",0],
+      ["Tráfego de IA generativa em redes móveis cresce cinco vezes em 18 meses, aponta Ericsson","https://tiinside.com.br/01/12/2026/trafego-de-ia-generativa-em-redes-moveis-cresce-cinco-vezes-em-18-meses-aponta-ericsson/","broad-tech",0,"",0],
+      ["OpenAI pena para fechar rodada de US$ 20 bilhões","https://valor.globo.com/empresas/noticia/2026/12/02/openai-pena-para-fechar-rodada-de-us-20-bilhoes.ghtml","broad-tech",0,"",0],
+      ["This Biotech Used AI to Make a New Pain Drug—and Its CEO Decided to Try It","https://www.wsj.com/tech/biotech/this-biotech-used-ai-to-make-a-new-pain-drugand-its-ceo-decided-to-try-it-e0517088","broad-tech",0,"",0],
+      ["Definir a alçada do agente de IA não basta. É preciso tentar quebrá-la","https://itforum.com.br/artigos/definir-a-alcada-do-agente-de-ia/","broad-tech",0,"",0],
+      ["Upgrade or retire? Singapore’s ageing data centres face reckoning under new efficiency rules","https://www.businesstimes.com.sg/companies-markets/upgrade-or-retire-singapores-ageing-data-centres-face-reckoning-under-new-efficiency-rules","broad-tech",0,"",0],
+      ["Asian stocks pick up as AI demand resumes","https://www.ft.com/content/07011a99-7278-44a2-b62c-3daa4a31d410","broad-tech",0,"",0],
+      ["AI debt selloff exposes growing divide in financing its growth","https://www.reuters.com/legal/transactional/ai-debt-selloff-exposes-growing-divide-financing-its-growth-2026-12-02/","broad-tech",0,"",0],
+      ["Veho, Yatsen say AI tech can help strengthen consumers' trust","https://www.reuters.com/business/finance/veho-yatsen-say-ai-tech-can-help-strengthen-consumers-trust-2026-12-01/","broad-tech",0,"",0],
+      ["UK says AI trial found more than 1,300 security flaws in government systems","https://www.reuters.com/legal/litigation/uk-says-ai-trial-found-more-than-1300-security-flaws-government-systems-2026-12-01/","broad-tech",0,"",0],
+      ["Okta Boosts Outlook as Clients Beef Up Cover Against AI Threats","https://www.bloomberg.com/news/articles/2026-12-01/okta-boosts-outlook-as-clients-beef-up-cover-against-ai-threats","broad-tech",0,"",0],
+      ["UNICEF chief warns on AI risks for children, calls for regulation","https://www.reuters.com/business/media-telecom/unicef-chief-warns-ai-risks-children-calls-regulation-2026-12-01/","broad-tech",0,"",0],
+      ["The Growing Corporate Push for Smaller, Specialized AI","https://www.wsj.com/cio-journal/the-growing-corporate-push-for-smaller-specialized-ai-74f18c64","broad-tech",0,"",0],
+      ["Why Companies Are Racing to Build Smaller, Custom AI","https://www.wsj.com/cio-journal/why-companies-are-racing-to-build-smaller-custom-ai-9fd49708","broad-tech",0,"",0],
+      ["Nokia e Nvidia testam aplicações de AI-RAN na rede 5G da T-Mobile","https://teletime.com.br/01/12/2026/nokia-nvidia-ia-ran/","sector-regulatory",1,"",0],
+      ["Does Wipro Finance Deal Change The Bull Case For BP (LSE:BP.)?","https://finance.yahoo.com/markets/stocks/articles/does-wipro-finance-deal-change-200743524.html","competitor-read-through",1,"",0],
+      ["AWS lança Amazon Ergo e amplia oferta de chips próprios","https://telesintese.com.br/aws-lanca-amazon-ergo-e-amplia-oferta-de-chips-proprios/","competitor-read-through",1,"",0],
+      ["Accenture Collaborates With Murata to Optimize Manufacturing Processes With AI, Data","https://www.marketscreener.com/news/accenture-collaborates-with-murata-to-optimize-manufacturing-processes-with-ai-data-ce7851dfdf8bf02d","competitor-read-through",1,"",0],
+      ["Xepa da Black: Lenovo Idea Tab Pro baixa R$ 1 mil em até 12x na Amazon","https://tecnoblog.net/achados/xepa-da-black-lenovo-idea-tab-pro-baixa-r-1-mil-em-ate-12x-na-amazon/","competitor-read-through",1,"",0],
+      ["Cerebras stock soars 19% on Nvidia AI inference partnership","https://www.cnbc.com/2026/12/01/cerebras-stock-nvidia-partnership.html","broad-tech",1,"",0],
+      ["Walmart’s Core E-Commerce Breaks Even as CEO Bets on AI and Faster Delivery","https://finance.yahoo.com/technology/ai/articles/walmart-core-e-commerce-breaks-221213302.html","broad-tech",1,"",0],
+      ["SpaceX, CoreWeave tap structured deals as AI financing shifts beyond bonds","https://www.cnbc.com/2026/12/01/spacex-coreweave-ai-financing.html","broad-tech",1,"",0]
     ]
   }
 };
@@ -609,115 +575,108 @@ var RAW = {
 // pipeline. Sem buckets/quotas — diferente do RAW acima que e' o editorial.
 var RAW_LN = {
   brazil: [
-    ["Brisanet e Unifique divergem sobre proposta para limites de espectro","https://teletime.com.br/30/11/2026/brisanet-unifique-limites-espectro/","30/11 22:32"],
-      ["Algar conclui venda da operação de Internet das Coisas à Arqia","https://teletime.com.br/01/12/2026/algar-conclui-venda-iot-arqia/","01/12 18:43"],
-      ["Teles nacionais rejeitam proposta de mudança nos limites de espectro","https://teletime.com.br/30/11/2026/teles-limites-de-espectro/","30/11 22:31"],
-      ["V.tal compra AP WIP Tower Brasil e incorpora 64 sites de cobertura móvel","https://telesintese.com.br/v-tal-compra-ap-wip-tower-brasil-e-incorpora-64-sites-de-cobertura-movel/","01/12 17:08"],
+    ["V.tal compra AP WIP Tower Brasil e incorpora 64 sites de cobertura móvel","https://telesintese.com.br/v-tal-compra-ap-wip-tower-brasil-e-incorpora-64-sites-de-cobertura-movel/","01/12 17:08"],
       ["TIP Brasil investe R$ 1,5 milhão em MVNO da Ponte Preta","https://telesintese.com.br/tip-brasil-investe-r-15-milhao-em-mvno-da-ponte-preta/","01/12 17:37"],
-      ["Amazon apresenta novo modelo de IA aberto e chip mais rápido","https://valor.globo.com/empresas/noticia/2026/12/01/amazon-apresenta-novo-modelo-de-ia-aberto-e-chip-mais-rpido.ghtml",""],
-      ["Inatel, Claro e Ericsson usam 5G para controlar robô a 200 km de distância","https://teletime.com.br/01/12/2026/inatel-claro-e-ericsson-usam-5g-para-controlar-robo-a-200-km-de-distancia/","01/12 18:48"],
-      ["Shopee bate recorde de vendas em lives na Black Friday","https://www.ecommercebrasil.com.br/noticias/shopee-black-friday-recorde-lives-videos","01/12 11:20"],
+      ["Claro, Ericsson e Inatel testam controle de robô via 5G com Open Gateway","https://telesintese.com.br/claro-ericsson-e-inatel-testam-controle-de-robo-via-5g-com-open-gateway/","01/12 18:21"],
       ["Anatel aprova prorrogação de acordo com Fazenda para bloqueio de bets","https://teletime.com.br/01/12/2026/anatel-fazenda-bets/","01/12 15:43"],
       ["GSMA: limites de espectro devem considerar futuro leilão de 6 GHz","https://teletime.com.br/01/12/2026/gsma-limites-de-espectro-6-ghz/","01/12 11:20"],
-      ["Big Bets e Vivo investem na Khal, que automatiza call centers com AI","https://braziljournal.com/big-bets-e-vivo-investem-na-khal-que-automatiza-call-centers-com-ai","01/12 06:50"],
+      ["Algar conclui venda de operação de IoT à Arqia e recebe R$ 720 milhões","https://telesintese.com.br/algar-conclui-venda-de-operacao-de-iot-a-arqia-e-recebe-r-720-milhoes/","01/12 19:04"],
       ["IA torna transceivers estratégicos para os data centers","https://telesintese.com.br/ia-torna-transceivers-estrategicos-para-os-data-centers/","01/12 18:40"],
       ["Camex concede ex-tarifários para equipamentos de fibra óptica e IA","https://telesintese.com.br/camex-concede-ex-tarifarios-para-equipamentos-de-fibra-optica-e-ia/","01/12 13:53"],
       ["TIP Brasil lança serviço de telefonia móvel em parceria com a Ponte Preta","https://teletime.com.br/01/12/2026/tip-brasil-ponte-preta/","01/12 16:17"],
       ["O e-commerce cresceu 3% na sexta da Black Friday de 2026. Sua loja pode ter ficado atrás da categoria","https://www.ecommercebrasil.com.br/artigos/o-e-commerce-cresceu-3-na-sexta-da-black-friday-de-2026-sua-loja-pode-ter-ficado-atras-da-categoria","01/12 11:00"],
       ["Natal supera Black Friday em interesse de busca e muda foco do varejo em dezembro","https://www.ecommercebrasil.com.br/noticias/natal-supera-black-friday-em-interesse-de-busca-e-muda-foco-do-varejo-em-dezembro","01/12 09:50"],
-      ["VTEX impulsiona integradores com portal SI e ferramentas de IA","https://itforum.com.br/vtex-impulsiona-integradores-ia/","01/12 08:32"],
-      ["Alemanha admite extradição de suspeitos de sabotar rede da Starlink","https://telesintese.com.br/alemanha-admite-extradicao-de-suspeitos-de-sabotar-rede-da-starlink/","30/11 20:36"],
+      ["Mercado Livre: conheça a história do gigante do e-commerce","https://www.estadao.com.br/tecmundo/big-techs/a-historia-do-mercado-livre-e-sua-expansao-pela-america-latina/","01/12 20:15"],
+      ["Liderança na era da IA: MBA exclusivo reúne 38 diretores da TOTVS","https://exame.com/carreira/lideranca-na-era-da-ia-mba-exclusivo-reune-38-diretores-da-totvs/","01/12 15:30"],
       ["Setor digital indica risco de descumprimento generalizado da reforma tributária","https://teletime.com.br/01/12/2026/reforma-tributaria-setor-digital/","01/12 17:57"],
       ["TelComp defende uso por município como critério para limites de espectro","https://teletime.com.br/01/12/2026/telcomp-limites-espectro/","01/12 10:48"],
-      ["Amazon aposta US$ 100 milhões para usar IA na busca por novos materiais","https://www.infomoney.com.br/business/amazon-aposta-us-100-milhoes-para-usar-ia-na-busca-por-novos-materiais/","01/12 19:31"],
-      ["Entidades de tecnologia cobram prazo de 180 dias para adequação à Reforma Tributária","https://telesintese.com.br/entidades-de-tecnologia-cobram-prazo-de-180-dias-para-adequacao-a-reforma-tributaria/","01/12 17:52"],
       ["Número de transações no e-commerce crescerá quase 60% até 2031, diz Juniper Research","https://www.mobiletime.com.br/noticias/01/12/2026/e-commerce-transacoes/","01/12 19:48"],
+      ["Entidades de tecnologia cobram prazo de 180 dias para adequação à Reforma Tributária","https://telesintese.com.br/entidades-de-tecnologia-cobram-prazo-de-180-dias-para-adequacao-a-reforma-tributaria/","01/12 17:52"],
       ["Setor digital pede adiamento da Reforma Tributária por 180 dias","https://convergenciadigital.com.br/governo/setor-digital-pede-adiamento-da-reforma-tributaria-por-180-dias/","01/12 18:32"],
       ["REFORMA TRIBUTÁRIA NA PRÁTICA","https://cursos.valor.globo.com/reformatributariaead","01/12 11:25"],
+      ["Amazon lança Ergo, um novo modelo de IA aberto para tarefas complexas e automatizadas","https://www.estadao.com.br/tecmundo/inteligencia-artificial/amazon-lanca-ergo-um-novo-modelo-de-ia-aberto-para-tarefas-complexas-e-automatizadas/","01/12 20:00"],
+      ["Do Playstation 5 ao ketchup: quais os produtos mais vendidos na maior Black Friday da Amazon","https://exame.com/negocios/do-playstation-5-ao-ketchup-quais-os-produtos-mais-vendidos-na-maior-black-friday-da-amazon/","01/12 20:08"],
+      ["TIM quer avançar de telecom para empresa de dados e IA - Times Brasil | CNBC","https://timesbrasil.com.br/empresas-e-negocios/entrelinhas-de-mercado-tim-quer-avancar-de-telecom-para-empresa-de-dados-e-inteligencia-artificial-diz-vice-presidente-de-b2b-fabio-costa/","01/12 22:23"],
       ["Grupo Zocar Rio Locações adota soluções da TOTVS para integrar a gestão","https://g1.globo.com/mg/sul-de-minas/especial-publicitario/totvs/noticia/2026/12/01/grupo-zocar-rio-locacoes-adota-solucoes-da-totvs-para-integrar-a-gestao.ghtml","01/12 12:50"],
-      ["Fato relevante TIM: incorporação da I-Systems e o efeito no acionista","https://www.ativovirtual.com.br/avnews/artigos/fato-relevante-tim-incorporacao-da-i-systems-e-o-efeito-no-acionista","30/11 20:06"],
+      ["AGU inaugura data center após investir R$ 176 milhões em modernização","https://telesintese.com.br/agu-inaugura-data-center-apos-investir-r-176-milhoes-em-modernizacao/","01/12 20:07"],
       ["Funttel amplia para R$ 426 milhões recursos destinados à Finep e ao BNDES","https://telesintese.com.br/funttel-amplia-para-r-426-milhoes-recursos-destinados-a-finep-e-ao-bndes/","01/12 13:49"],
       ["Vivo pagará R$ 200 milhões em juros sobre capital próprio em dezembro","https://telesintese.com.br/vivo-pagara-r-200-milhoes-em-juros-sobre-capital-proprio-em-dezembro/","01/12 10:20"],
       ["FCC avalia impor restrições a satélites estrangeiros","https://telesintese.com.br/fcc-avalia-impor-restricoes-a-satelites-estrangeiros/","01/12 10:00"],
-      ["Reino Unido amplia espectro para Wi-Fi na faixa de 6 GHz","https://telesintese.com.br/reino-unido-amplia-espectro-para-wi-fi-na-faixa-de-6-ghz/","30/11 21:33"],
-      ["Serpro investirá R$ 3 bilhões em dois novos data centers até 2028","https://telesintese.com.br/serpro-investira-r-3-bilhoes-em-dois-novos-data-centers-ate-2028/","30/11 21:11"],
-      ["Coreia do Sul revê regras para monetizar o 5G SA","https://telesintese.com.br/coreia-do-sul-reve-regras-para-monetizar-o-5g-sa/","30/11 20:04"],
       ["Natura e Avon crescem 74% no TikTok Shop e transformam compra em conversa","https://www.ecommercebrasil.com.br/noticias/natura-e-avon-crescem-74-no-tiktok-shop-e-transformam-compra-em-conversa","01/12 15:51"],
       ["5G chega a 30,9% dos 5.570 municípios brasileiros","https://convergenciadigital.com.br/internet/5g-chega-a-309-dos-5-570-municipios-brasileiros/","01/12 17:16"],
       ["Mercado de IA em telecom cresce mais de 30% ao ano","https://convergenciadigital.com.br/inovacao/mercado-de-ia-em-telecom-cresce-mais-de-30-ao-ano/","01/12 16:07"],
+      ["Banco do Brasil reforça proteção em chamadas com Google","https://www.mobiletime.com.br/noticias/01/12/2026/banco-do-brasil-e-google/","01/12 20:32"],
       ["HP lançará notebooks com IA embarcada no Brasil","https://www.mobiletime.com.br/noticias/01/12/2026/hp-ia-nos-notebooks-br/","01/12 18:46"],
+      ["Descubra quais categorias mais venderam na Black Friday da Shopee","https://timesbrasil.com.br/empresas-e-negocios/descubra-quais-categorias-mais-venderam-na-black-friday-da-shopee/","01/12 23:59"],
+      ["Empresas cobram cronograma de definições técnicas para implementar Reforma Tributária","https://tiinside.com.br/01/12/2026/empresas-cobram-cronograma-de-definicoes-tecnicas-para-implementar-reforma-tributaria/","01/12 19:19"],
       ["Na corrida da cibersegurança, reagir já não é mais suficiente","https://tiinside.com.br/01/12/2026/na-corrida-da-ciberseguranca-reagir-ja-nao-e-mais-suficiente/","01/12 17:17"],
       ["Executivo da Expedia é eleito presidente da camara-e.net","https://telesintese.com.br/executivo-da-expedia-e-eleito-presidente-da-camara-e-net/","01/12 19:40"],
       ["Visa conclui aquisição da BioCatch por US$ 2,4 bilhões","https://www.mobiletime.com.br/noticias/01/12/2026/visa-compra-biocatch-fim/","01/12 14:32"],
-      ["‘Qual é a contrapartida que temos?’, questiona Dora Kaufman sobre data centers","https://www.estadao.com.br/economia/qual-e-a-contrapartida-que-temos-questiona-dora-kaufman-sobre-data-centers/","01/12 12:00"],
       ["Nuvem do Governo, no Serpro, armazena sistemas críticos e dados sensíveis do Ministério da Saúde","https://convergenciadigital.com.br/governo/nuvem-do-governo-no-serpro-armazena-sistemas-criticos-e-dados-sensiveis-do-ministerio-da-saude/","01/12 18:45"],
-      ["Moradores de Atibaia reclamam de construção de Data Center na cidade","https://www.estadao.com.br/eldorado/podcasts/entrevistas-jornal-eldorado/moradores-de-atibaia-reclamam-de-constru-o-de-data-center-na-cidade","01/12 06:06"],
       ["Starlink ganha rival no Brasil com internet que funciona até na estrada","https://canaltech.com.br/telecom/starlink-ganha-rival-no-brasil-com-internet-que-funciona-ate-na-estrada/","01/12 10:40"],
-      ["Hughes lança oficialmente solução de conectividade híbrida para frotas","https://www.mobiletime.com.br/noticias/01/12/2026/hughes-conectividade-frotas/","01/12 15:19"],
-      ["O fantasma do “posteiro”: elétricas e teles temem vetos de Lula à Lei dos Postes","https://neofeed.com.br/poder/o-fantasma-do-posteiro-eletricas-e-teles-temem-vetos-de-lula-a-lei-dos-postes/","30/11 20:46"],
-      ["Na guerra do delivery, a queima de caixa promete ser longa. A corrida do iFood contra Keeta e 99Food","https://neofeed.com.br/negocios/na-guerra-do-delivery-a-queima-de-caixa-promete-ser-longa-a-corrida-do-ifood-contra-keeta-e-99food/","01/12 07:56"]
+      ["Hughes lança oficialmente solução de conectividade híbrida para frotas","https://www.mobiletime.com.br/noticias/01/12/2026/hughes-conectividade-frotas/","01/12 15:19"]
   ],
   global: [
-    ["Nvidia e SpaceX anunciam parceria para data centers de IA no espaço","https://teletime.com.br/01/12/2026/nvidia-spacecex-data-center/","01/12 16:04"],
-      ["Salesforce (CRM) Could Be 34% Undervalued As Earnings Near","https://finance.yahoo.com/markets/stocks/articles/salesforce-crm-could-34-undervalued-180812827.html","01/12 15:08"],
-      ["Accenture to Announce First-Quarter Fiscal 2027 Results","https://finance.yahoo.com/markets/stocks/articles/accenture-announce-first-quarter-fiscal-115900760.html","01/12 08:59"],
-      ["Workday: AI Starts Generating Revenue But Growth Slows (Rating Downgrade)","https://seekingalpha.com/article/4973425-workday-stock-ai-starts-generating-revenue-but-growth-slows-rating-downgrade?source=google_editors_picks","01/12 08:52"],
+    ["Amazon taps AI startup Lila Sciences to find new materials in up to $100 million deal","https://www.reuters.com/business/amazon-taps-ai-startup-lila-sciences-find-new-materials-100-million-deal-2026-12-01/","01/12 19:30"],
+      ["Salesforce Q3 2027 Earnings Preview (CRM:NYSE)","https://seekingalpha.com/news/4678114-salesforce-q3-2027-earnings-preview","01/12 13:30"],
       ["Does Wipro Finance Deal Change The Bull Case For BP (LSE:BP.)?","https://finance.yahoo.com/markets/stocks/articles/does-wipro-finance-deal-change-200743524.html","01/12 17:07"],
-      ["Amazon unveils AI-powered word processor, spreadsheet apps to challenge Microsoft","https://www.cnbc.com/2026/11/30/aws-quick-docs-sheets-slides-microsoft.html","30/11 20:39"],
-      ["Amazon unveils new open-weight AI model, faster chip at annual conference","https://www.reuters.com/business/retail-consumer/amazon-unveils-new-open-weight-ai-model-faster-chip-annual-conference-2026-12-01/","01/12 14:48"],
+      ["Amazon to Deploy Faster AI Chip That Competes With Cerebras","https://www.bloomberg.com/news/articles/2026-12-01/amazon-to-deploy-faster-ai-chip-that-competes-with-cerebras","01/12 18:06"],
       ["Nokia e Nvidia testam aplicações de AI-RAN na rede 5G da T-Mobile","https://teletime.com.br/01/12/2026/nokia-nvidia-ia-ran/","01/12 14:28"],
+      ["Musk's push to acquire Starlink Mobile spectrum faces opposition from Ukrainian-Americans","https://www.cnbc.com/2026/12/01/musk-push-to-buy-starlink-spectrum-in-us-opposed-by-ukrainian-americans.html","01/12 20:14"],
       ["Microsoft Outlook outage could cost nearly $500 million in lost revenue, exec says","https://www.cnbc.com/2026/12/01/microsoft-outlook-outage-revenue-impact.html","01/12 19:40"],
       ["AWS lança Amazon Ergo e amplia oferta de chips próprios","https://telesintese.com.br/aws-lanca-amazon-ergo-e-amplia-oferta-de-chips-proprios/","01/12 19:31"],
+      ["Amazon’s New AI Recipe: Open-Weight Models and Chips Made to Run Them","https://www.wsj.com/tech/ai/amazons-new-ai-recipe-open-weight-models-and-chips-made-to-run-them-26cef69f","01/12 14:45"],
+      ["Nvidia e SpaceX se unem por data centers de IA no espaço","https://convergenciadigital.com.br/inovacao/nvidia-e-spacex-se-unem-por-data-centers-de-ia-no-espaco/","01/12 19:11"],
       ["Cerebras stock soars 19% on Nvidia AI inference partnership","https://www.cnbc.com/2026/12/01/cerebras-stock-nvidia-partnership.html","01/12 15:23"],
-      ["“Velocidade é uma decisão de negócio”: AWS aposta em agentes de IA para acelerar a América Latina","https://itforum.com.br/noticias/aws-aposta-em-agentes-de-ia-para-acelerar-latam/","01/12 08:22"],
+      ["EDB e Dedalus firmam parceria para América Latina com foco em migração de Oracle para PostgreSQL em setores regulados","https://tiinside.com.br/01/12/2026/edb-e-dedalus-firmam-parceria-para-america-latina-com-foco-em-migracao-de-oracle-para-postgresql-em-setores-regulados/","01/12 16:22"],
       ["Walmart’s Core E-Commerce Breaks Even as CEO Bets on AI and Faster Delivery","https://finance.yahoo.com/technology/ai/articles/walmart-core-e-commerce-breaks-221213302.html","01/12 19:12"],
       ["Após polêmica de espionagem, CEO da Nvidia diz em depoimento que EUA precisam vencer corrida global da IA","https://g1.globo.com/tecnologia/noticia/2026/12/01/eua-china-huang-congresso.ghtml","01/12 11:06"],
       ["SpaceX, CoreWeave tap structured deals as AI financing shifts beyond bonds","https://www.cnbc.com/2026/12/01/spacex-coreweave-ai-financing.html","01/12 15:37"],
+      ["Pais processam Google para tirar IA Gemini de ferramentas educacionais nos EUA","https://g1.globo.com/tecnologia/noticia/2026/12/02/pais-processam-google-para-tirar-ia-gemini-de-ferramentas-educacionais-nos-eua.ghtml","02/12 03:21"],
+      ["OpenAI eyes SB Energy data center for 'Jalapeno' AI chips, The Information reports","https://www.reuters.com/business/media-telecom/openai-talks-put-its-jalapeo-ai-chips-sb-energy-data-center-information-reports-2026-12-02/","01/12 22:09"],
       ["Accenture Collaborates With Murata to Optimize Manufacturing Processes With AI, Data","https://www.marketscreener.com/news/accenture-collaborates-with-murata-to-optimize-manufacturing-processes-with-ai-data-ce7851dfdf8bf02d","01/12 10:55"],
+      ["HP e Qualcomm apostam em AI PCs que não dependem da nuvem","https://telesintese.com.br/hp-e-qualcomm-apostam-em-ai-pcs-que-nao-dependem-da-nuvem/","01/12 21:26"],
       ["EXCLUSIVE: Megaspeed records reveal $13 billion in Nvidia deals with Alibaba unit, Inspur-linked supplier","https://www.reuters.com/world/china/megaspeed-records-reveal-13-billion-nvidia-deals-with-alibaba-unit-inspur-linked-2026-12-01/","01/12 10:48"],
-      ["Stocks Rise on Report Trump Floats US Nvidia Stake: Markets Wrap","https://www.bloomberg.com/news/articles/2026-11-30/stock-market-today-dow-s-p-live-updates","01/12 11:34"],
-      ["Anthropic apoia premiê britânico para criar regras globais para a IA","https://valor.globo.com/publicacoes/especiais/inteligencia-artificial/noticia/2026/11/30/anthropic-apoia-premie-britanico-para-criar-regras-globais-para-a-ia.ghtml","30/11 20:32"],
       ["As supostas fragilidades na tecnologia de criptografia que a Anthropic diz ter descoberto - e o que isso diz sobre o futuro da segurança digital","https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/01/as-supostas-fragilidades-na-tecnologia-de-criptografia-que-a-anthropic-diz-ter-descoberto-e-o-que-isso-diz-sobre-o-futuro-da-seguranca-digital.ghtml","01/12 15:43"],
-      ["Asian chip suppliers are more than just one big AI trade","https://www.ft.com/content/e9f42273-94cd-42a0-a014-38db731aa9cc?syn-25a6b1a6=1","01/12 02:00"],
-      ["Nscale’s Chinese AI deals face scrutiny amid new US chip controls","https://www.ft.com/content/29cbb76b-4482-4515-913b-3f0fb090f20f?syn-25a6b1a6=1","01/12 02:00"],
-      ["Nvidia develops GPU system for space that will launch next year with SpaceX","https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html","01/12 07:00"],
-      ["Apple Alleges 481 Secrets Stolen by OpenAI Are ‘Tip’ of Iceberg","https://www.bloomberg.com/news/articles/2026-11-30/apple-alleges-481-secrets-stolen-by-openai-are-tip-of-iceberg","30/11 21:51"],
-      ["US Futures Rally as Nvidia’s Surge Ripples Across the AI Complex","https://www.bloomberg.com/news/articles/2026-12-01/us-futures-rally-as-nvidia-s-surge-ripples-across-the-ai-complex","01/12 13:31"],
+      ["US DOJ sends subpoenas to Nvidia for help in chip smuggling probes: source","https://www.businesstimes.com.sg/companies-markets/telcos-media-tech/us-doj-sends-subpoenas-nvidia-help-chip-smuggling-probes-source","02/12 02:50"],
       ["Carrefour integra serviços ao Modo IA da Busca do Google","https://itforum.com.br/carrefour-ia-google-carrinho-compras/","01/12 12:01"],
-      ["Google espera fechar mais parcerias para vender seus chips TPU, diz executivo de infraestrutura","https://valor.globo.com/empresas/noticia/2026/12/01/google-espera-fechar-mais-parcerias-para-vender-seus-chips-tpu-diz-executivo-de-infraestrutura.ghtml",""],
+      ["Selling AI chips did not constrain Google in AI race, infrastructure chief says","https://www.reuters.com/business/selling-ai-chips-did-not-constrain-google-ai-race-infrastructure-chief-says-2026-12-02/","01/12 21:46"],
+      ["Google Sued by Parents Trying to Keep AI Out of Schools","https://www.bloomberg.com/news/articles/2026-12-01/google-sued-by-parents-trying-to-keep-ai-out-of-schools","01/12 17:10"],
+      ["Parents sue Google to bar Gemini AI tools from classrooms","https://www.reuters.com/business/parents-sue-google-bar-gemini-ai-tools-classrooms-2026-12-01/","01/12 19:29"],
       ["Google’s AI School Push Runs Into Growing Backlash","https://www.wsj.com/tech/ai/googles-ai-school-push-runs-into-growing-backlash-ab1157f7","01/12 16:04"],
-      ["Australia’s Queensland Pauses Review of Major Anthropic Data Center to Study Impact","https://www.bloomberg.com/news/articles/2026-11-30/queensland-pauses-review-of-anthropic-data-center-to-study-impact","30/11 21:44"],
+      ["XP e Microsoft usam IA em programa para formar 2 mil assessores de investimentos","https://tiinside.com.br/01/12/2026/xp-e-microsoft-usam-ia-em-programa-para-formar-2-mil-assessores-de-investimentos/","01/12 19:27"],
+      ["IA da Anthropic encontra falha em padrões de criptografia à prova de computadores quânticos","https://tiinside.com.br/01/12/2026/ia-da-anthropic-encontra-falha-em-padroes-de-criptografia-a-prova-de-computadores-quanticos/","01/12 16:16"],
+      ["Ex-Anthropic Staffer Criticizes Company for Accelerating AI Race","https://www.bloomberg.com/news/articles/2026-12-01/ex-anthropic-staffer-criticizes-company-for-accelerating-ai-race","01/12 20:23"],
+      ["US Futures Rally as Nvidia’s Surge Ripples Across the AI Complex","https://www.bloomberg.com/news/articles/2026-12-01/us-futures-rally-as-nvidia-s-surge-ripples-across-the-ai-complex","01/12 13:31"],
       ["Corrida pela IA deixa empresas com a conta alta e o retorno incerto","https://itforum.com.br/noticias/corrida-pela-ia-conta-alta-retorno-incerto/","01/12 16:01"],
       ["Banestes aposta em data center estatal para reforçar infraestrutura de TI","https://itforum.com.br/noticias/banestes-aposta-em-data-center-estatal/","01/12 15:10"],
       ["Empresas precisam se reinventar para extrair valor da IA em 2027, diz NTT Data","https://itforum.com.br/noticias/empresas-precisam-se-reinventar-ntt-data/","01/12 14:01"],
+      ["Tráfego de IA generativa em redes móveis cresce cinco vezes em 18 meses, aponta Ericsson","https://tiinside.com.br/01/12/2026/trafego-de-ia-generativa-em-redes-moveis-cresce-cinco-vezes-em-18-meses-aponta-ericsson/","01/12 19:43"],
+      ["Ericsson was wrong about 5G traffic and AI is making things worse","https://www.lightreading.com/5g/ericsson-was-wrong-about-5g-traffic-and-ai-is-making-things-worse","02/12 05:30"],
       ["Executiva apontada como segundo affair de Jensen Huang está afastada da Nvidia, diz agência","https://g1.globo.com/tecnologia/noticia/2026/12/01/executiva-apontada-como-segundo-affair-de-jensen-huang-esta-afastada-da-nvidia-diz-agencia.ghtml","01/12 19:16"],
-      ["Nvidia coloca direção de conformidade sob Huang em meio a pressão com supostos envios de chips à China","https://g1.globo.com/tecnologia/noticia/2026/11/30/nvidia-diretor-conformidade-jensen-huang.ghtml","30/11 21:35"],
-      ["Nvidia Ignored Warning Signs as Chinese Chip Smuggling Fears Rose","https://www.nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html","01/12 07:04"],
-      ["Malaysia asks US for Nvidia chip buyer list to enforce curbs","https://www.businesstimes.com.sg/international/asean/malaysia-asks-us-nvidia-chip-buyer-list-enforce-curbs","01/12 04:16"],
+      ["OpenAI pena para fechar rodada de US$ 20 bilhões","https://valor.globo.com/empresas/noticia/2026/12/02/openai-pena-para-fechar-rodada-de-us-20-bilhoes.ghtml",""],
       ["FT: Crescem as dúvidas de investidores sobre quanto vale a OpenAI e suas necessidades de caixa","https://valor.globo.com/empresas/noticia/2026/12/01/ft-crescem-as-dvidas-de-investidores-sobre-quanto-vale-a-openai-e-suas-necessidades-de-caixa.ghtml",""],
-      ["OpenAI prevê queima de caixa de US$ 45 bilhões em 2026, diz site","https://valor.globo.com/empresas/noticia/2026/12/01/openai-prev-queima-de-caixa-de-us-45-bilhes-em-2026-diz-site.ghtml",""],
-      ["Xpeng says its own chip now powers every car it sells — and eyes sales to rival robot, EV makers","https://www.cnbc.com/2026/12/01/xpeng-turing-ai-chip-sales.html","01/12 03:00"],
-      ["AI hacking is pushing up costs for companies, warns Bain Capital boss","https://www.ft.com/content/b7d51eaa-f297-4199-a68c-03ac1b1d112e?syn-25a6b1a6=1","30/11 22:19"],
-      ["Nomura CEO Says AI Will Make His Job Harder, Increase Decisions","https://www.bloomberg.com/news/articles/2026-12-01/nomura-ceo-says-ai-will-make-his-job-harder-increase-decisions","01/12 04:12"],
+      ["This Biotech Used AI to Make a New Pain Drug—and Its CEO Decided to Try It","https://www.wsj.com/tech/biotech/this-biotech-used-ai-to-make-a-new-pain-drugand-its-ceo-decided-to-try-it-e0517088","01/12 18:02"],
       ["“Agentes são os novos superusuários”, diz CEO da AWS ao apresentar modelo próprio e controles de custo para IA","https://itforum.com.br/noticias/agentes-sao-os-novos-superusuarios-diz-ceo-da-aws/","01/12 15:54"],
-      ["OpenAI investor doubts grow over valuation and cash needs","https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26?syn-25a6b1a6=1","01/12 02:00"],
-      ["GOP Sen. says he’d subpoena Lutnick if he refuses to testify on Nvidia","https://www.cnbc.com/2026/12/01/lutnick-senate-testimony-nvidia-huang.html","01/12 19:04"],
-      ["Nvidia names new compliance chief role reporting to Jensen Huang","https://www.cnbc.com/2026/12/01/nvidia-jensen-huang-new-compliance-chief.html","30/11 23:39"],
+      ["Nvidia, SpaceX team on 'Space Computing' platform","https://www.lightreading.com/satellite/nvidia-spacex-team-on-space-computing-platform","01/12 12:38"],
       ["A web espelhada do Google","https://www.mobiletime.com.br/colunistas/01/12/2026/james-gorgen-web/","01/12 16:42"],
-      ["Anthropic says cryptography standards are vulnerable, but it poses no immediate threat","https://www.cnbc.com/2026/12/01/anthropic-ai-math-security-shortcut.html","01/12 05:30"],
-      ["Anthropic discovers theoretical way to solve complex maths used in encryption","https://www.ft.com/content/525a1f3d-6348-4b15-8f0f-d36919c108e7?syn-25a6b1a6=1","30/11 23:05"],
+      ["GOP Sen. says he’d subpoena Lutnick if he refuses to testify on Nvidia","https://www.cnbc.com/2026/12/01/lutnick-senate-testimony-nvidia-huang.html","01/12 19:04"],
+      ["Nvidia Extols Its Economic Value While CEO Testifies to Congress","https://www.bloomberg.com/news/articles/2026-12-02/nvidia-extols-its-economic-value-while-ceo-testifies-to-congress","02/12 00:31"],
+      ["Nvidia CFO Says Company Momentum Intact After Jensen Drama","https://www.bloomberg.com/news/articles/2026-12-01/nvidia-cfo-says-company-momentum-intact-after-jensen-drama","01/12 13:40"],
       ["Xepa da Black: Lenovo Idea Tab Pro baixa R$ 1 mil em até 12x na Amazon","https://tecnoblog.net/achados/xepa-da-black-lenovo-idea-tab-pro-baixa-r-1-mil-em-ate-12x-na-amazon/","01/12 18:44"],
       ["Meta is testing whether AI agents can sell hardware","https://www.cnbc.com/2026/12/01/meta-muse-charm-ai-agent-hardware.html","01/12 14:42"],
-      ["OpenAI’s high-stakes fundraising","https://www.ft.com/content/18f6e7ee-f81c-4373-849f-4edbcf2eab18?syn-25a6b1a6=1","01/12 02:00"],
       ["Definir a alçada do agente de IA não basta. É preciso tentar quebrá-la","https://itforum.com.br/artigos/definir-a-alcada-do-agente-de-ia/","01/12 14:37"],
+      ["Asian stocks pick up as AI demand resumes","https://www.ft.com/content/07011a99-7278-44a2-b62c-3daa4a31d410","01/12 22:18"],
       ["‘Andy has gripped this now’: how Burnham learnt to start worrying about AI","https://www.ft.com/content/017810de-fc54-4459-8bbe-0d81fcd5ffd5?syn-25a6b1a6=1","01/12 12:05"],
-      ["World’s biggest miners suffer $500bn hit as AI boom fades","https://www.ft.com/content/88753f9b-75e1-4c0f-8950-257f9863c194?syn-25a6b1a6=1","01/12 02:00"],
-      ["How AI became the biggest threat to global finance","https://www.ft.com/content/2775844a-b8ee-408f-86a4-48e642521202?syn-25a6b1a6=1","01/12 02:00"],
-      ["AI boom boosts South Korea’s annual exports to $1tn for first time","https://www.ft.com/content/bf82d588-e242-433a-a6cd-bad504bd8eb8","01/12 00:42"],
       ["Inteligência artificial substitui recorte demográfico por previsão de comportamento na TV conectada","https://telaviva.com.br/01/12/2026/inteligencia-artificial-substitui-recorte-demografico-por-previsao-de-comportamento-na-tv-conectada/","01/12 13:13"],
-      ["AI encryption scare ebbs, but new security fears emerge","https://www.businesstimes.com.sg/companies-markets/telcos-media-tech/ai-encryption-scare-ebbs-new-security-fears-emerge","01/12 06:48"],
+      ["Upgrade or retire? Singapore’s ageing data centres face reckoning under new efficiency rules","https://www.businesstimes.com.sg/companies-markets/upgrade-or-retire-singapores-ageing-data-centres-face-reckoning-under-new-efficiency-rules","02/12 06:00"],
+      ["AI debt selloff exposes growing divide in financing its growth","https://www.reuters.com/legal/transactional/ai-debt-selloff-exposes-growing-divide-financing-its-growth-2026-12-02/","02/12 02:03"],
+      ["Veho, Yatsen say AI tech can help strengthen consumers' trust","https://www.reuters.com/business/finance/veho-yatsen-say-ai-tech-can-help-strengthen-consumers-trust-2026-12-01/","01/12 18:47"],
+      ["UK says AI trial found more than 1,300 security flaws in government systems","https://www.reuters.com/legal/litigation/uk-says-ai-trial-found-more-than-1300-security-flaws-government-systems-2026-12-01/","01/12 15:41"],
+      ["Okta Boosts Outlook as Clients Beef Up Cover Against AI Threats","https://www.bloomberg.com/news/articles/2026-12-01/okta-boosts-outlook-as-clients-beef-up-cover-against-ai-threats","01/12 18:41"],
       ["UNICEF chief warns on AI risks for children, calls for regulation","https://www.reuters.com/business/media-telecom/unicef-chief-warns-ai-risks-children-calls-regulation-2026-12-01/","01/12 14:10"],
-      ["The Growing Corporate Push for Smaller, Specialized AI","https://www.wsj.com/cio-journal/the-growing-corporate-push-for-smaller-specialized-ai-74f18c64","01/12 11:15"]
+      ["The Growing Corporate Push for Smaller, Specialized AI","https://www.wsj.com/cio-journal/the-growing-corporate-push-for-smaller-specialized-ai-74f18c64","01/12 11:15"],
+      ["Why Companies Are Racing to Build Smaller, Custom AI","https://www.wsj.com/cio-journal/why-companies-are-racing-to-build-smaller-custom-ai-9fd49708","01/12 09:30"]
   ]
 };
 
@@ -1123,20 +1082,22 @@ if (document.readyState === "loading") {
 <details style="max-width:880px;margin:32px auto;padding:0 16px;font-family:Inter,system-ui,-apple-system,sans-serif;color:#3a3630;">
 <summary style="cursor:pointer;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#5f5a52;padding:12px 0;border-top:1px solid #ddd7cc;">Diagnostico do run (clica pra abrir)</summary>
 <div style="background:#fff;border:1px solid #ddd7cc;border-radius:10px;padding:16px;margin-top:8px;overflow-x:auto;">
-
+<div style="background:#fef0e0;border:1px solid #aa6622;padding:8px;border-radius:8px;margin-bottom:10px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12.5px;color:#a52;">ATENCAO: Fontes com erro: E-commerce Brasil (Chrome)</div>
 <div style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:#5f5a52;margin-bottom:10px;">
-Pipeline v5.0 pipeline:a9240c4 | Janela: 2026-11-30 09:30:00 -> 2026-12-01 20:01:09 | Gerado: 2026-12-01 20:02:22
+Pipeline v5.0 pipeline:a9240c4 | Janela: 2026-12-01 09:30:00 -> 2026-12-02 06:31:12 | Gerado: 2026-12-02 06:32:47
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
 <div>
 <div style="font-family:Inter,system-ui,-apple-system,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#5f5a52;margin-bottom:6px;">Fontes</div>
-<div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;"> 52 finais | 1000 brutos | TMT-Cobertura</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  8 finais |  439 brutos | TMT-Global</div><div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">  0 finais |  100 brutos | Bloomberg Linea Startups (direto)</div><div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">  0 finais |  100 brutos | Bloomberg Linea Negocios (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;"> 23 finais |  100 brutos | TeleSintese (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  3 finais |   50 brutos | Tecnoblog (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  1 finais |   50 brutos | Light Reading (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  3 finais |   30 brutos | TI Inside (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  8 finais |   30 brutos | TELETIME (direto)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">  0 finais |   30 brutos | TELA VIVA (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  7 finais |   30 brutos | CNBC Tech (direto)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">  0 finais |   27 brutos | Business Times SG (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  3 finais |   25 brutos | FT Technology (direto)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">  0 finais |   20 brutos | Estadao Negocios (direto)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">  0 finais |   20 brutos | DCD Brasil (direto)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">  0 finais |   20 brutos | TechCrunch (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  2 finais |   19 brutos | Mobile Time (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  1 finais |   15 brutos | Brazil Journal (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  1 finais |   10 brutos | InfoMoney (direto)</div><div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">  0 finais |   10 brutos | NeoFeed (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  2 finais |   10 brutos | Convergencia Digital (direto)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">  0 finais |   10 brutos | E-commerce Brasil (Chrome)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">  0 finais |    9 brutos | NuCel (MVNO do Nubank)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  4 finais |    8 brutos | Valor Tecnologia (Chrome)</div><div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">  0 finais |    8 brutos | Valor Telecom (Chrome)</div>
+<div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;"> 26 finais | 1066 brutos | TMT-Cobertura</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  6 finais |  434 brutos | TMT-Global</div><div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">  0 finais |  100 brutos | Bloomberg Linea Negocios (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;"> 12 finais |  100 brutos | TeleSintese (direto)</div><div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">  0 finais |  100 brutos | Bloomberg Linea Startups (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  1 finais |   50 brutos | Tecnoblog (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  1 finais |   50 brutos | Light Reading (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  6 finais |   30 brutos | TI Inside (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  2 finais |   30 brutos | TELETIME (direto)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">  0 finais |   30 brutos | TELA VIVA (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  5 finais |   30 brutos | CNBC Tech (direto)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">  0 finais |   25 brutos | FT Technology (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  1 finais |   22 brutos | Business Times SG (direto)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">  0 finais |   20 brutos | Estadao Negocios (direto)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">  0 finais |   20 brutos | DCD Brasil (direto)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">  0 finais |   20 brutos | TechCrunch (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  2 finais |   19 brutos | Mobile Time (direto)</div><div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">  0 finais |   15 brutos | Brazil Journal (direto)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">  0 finais |   10 brutos | InfoMoney (direto)</div><div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">  0 finais |   10 brutos | NeoFeed (direto)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  4 finais |   10 brutos | Convergencia Digital (direto)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">  0 finais |    9 brutos | NuCel (MVNO do Nubank)</div><div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">  0 finais |    8 brutos | Valor Telecom (Chrome)</div><div style="font-family:monospace;font-size:11px;color:#228822;padding:2px 0;">  1 finais |    7 brutos | Valor Tecnologia (Chrome)</div><div style="font-family:monospace;font-size:11px;color:#b03030;padding:2px 0;">      ERRO |    0 brutos | E-commerce Brasil (Chrome) — Page.goto: Timeout 20000ms exceeded.
+Call log:
+  - navigating to "https://www.ec</div>
 </div>
 <div>
 <div style="font-family:Inter,system-ui,-apple-system,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#5f5a52;margin-bottom:6px;">Quotas por bucket</div>
-<div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">BR Off: 8/10 (threshold score >= 8, candidatos pre-quota: 8)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">GL Off: 4/6 (threshold score >= 7, candidatos pre-quota: 40)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">BR Oth: 50/100 (threshold score >= 5, candidatos pre-quota: 83)</div><div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">GL Oth: 37/100 (threshold score >= 7, candidatos pre-quota: 72)</div>
+<div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">BR Off: 3/10 (threshold score >= 8, candidatos pre-quota: 3)</div><div style="font-family:monospace;font-size:11px;color:#767676;padding:2px 0;">GL Off: 5/6 (threshold score >= 7, candidatos pre-quota: 25)</div><div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">BR Oth: 31/100 (threshold score >= 5, candidatos pre-quota: 37)</div><div style="font-family:monospace;font-size:11px;color:#aa6622;padding:2px 0;">GL Oth: 32/100 (threshold score >= 7, candidatos pre-quota: 46)</div>
 <div style="font-family:monospace;font-size:11px;color:#767676;padding:8px 0 0 0;border-top:1px solid #eee;margin-top:8px;">
-Funil: 2170 brutos -> 1953 dedup -> 1099 pos-desc -> 734 pos-janela -> 252 pos-regra -> 101 finais
+Funil: 2215 brutos -> 2010 dedup -> 931 pos-desc -> 403 pos-janela -> 133 pos-regra -> 72 finais
 </div>
 </div>
 </div>
